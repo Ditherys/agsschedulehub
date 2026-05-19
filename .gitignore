@@ -1,0 +1,10 @@
+node_modules/
+.env.local
+.env
+.claude/
+
+# Google service account credentials — never commit these
+root-bricolage-494814-e1-2327d7da3d0c.json
+service-account.json
+credentials.json
+google-service-account.json

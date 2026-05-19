@@ -1,0 +1,16 @@
+{
+  "name": "schedulehub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "check": "node --check app.js && node --check api/schedule.js && node --check api/breaks.js && node --check api/lunches.js && node --check dev-server.js"
+  },
+  "dependencies": {
+    "googleapis": "^169.0.0"
+  },
+  "devDependencies": {
+    "vercel": "^51.0.0"
+  }
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScheduleHub</title>
+  <link rel="icon" type="image/png" href="agslogo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="hub-body">
+
+  <!-- Top header -->
+  <header class="hub-header">
+    <span class="hub-brand">ScheduleHub</span>
+    <nav class="hub-type-nav" aria-label="Schedule type" role="tablist">
+      <button class="hub-type-btn is-active" data-hub-type="shifts" role="tab" aria-selected="true"  type="button">Shifts</button>
+      <button class="hub-type-btn"           data-hub-type="breaks" role="tab" aria-selected="false" type="button">Break &amp; Lunch</button>
+    </nav>
+    <!-- Mobile-only mini chip showing total on-shift agents (sidebar hidden on small screens) -->
+    <div class="hub-mobile-onshift" id="hubMobileOnShift" aria-label="Agents currently on shift">
+      <span class="hub-mobile-dot"></span>
+      <span class="hub-mobile-onshift-num" id="hubMobileOnShiftNum">—</span>
+      <span class="hub-mobile-onshift-label">on shift</span>
+    </div>
+    <div class="hub-clocks" id="hubClocks" aria-label="Current time">
+      <div class="hub-clock" id="clockET">
+        <img class="hub-clock-flag" src="https://flagcdn.com/w40/us.png" alt="US" />
+        <div class="hub-clock-body">
+          <span class="hub-clock-time" id="clockET-time">--:--:-- --</span>
+          <span class="hub-clock-date" id="clockET-date">--- --, ---- ET</span>
+        </div>
+      </div>
+      <div class="hub-clock" id="clockPHT">
+        <img class="hub-clock-flag" src="https://flagcdn.com/w40/ph.png" alt="PH" />
+        <div class="hub-clock-body">
+          <span class="hub-clock-time" id="clockPHT-time">--:--:-- --</span>
+          <span class="hub-clock-date" id="clockPHT-date">--- --, ---- PHT</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- App shell: sidebar + main -->
+  <div class="hub-shell">
+
+    <aside class="hub-sidebar" aria-label="Live status widgets">
+
+      <!-- Company logo -->
+      <div class="sidebar-logo-wrap">
+        <img src="agslogo.png" alt="Alliance Global Solutions" class="sidebar-logo" />
+      </div>
+
+      <!-- On Shift Now widget -->
+      <section class="sidebar-panel" id="onShiftPanel" aria-label="On shift now">
+        <p class="panel-label">On Shift Now</p>
+        <div class="ons-body">
+          <span class="ons-total" id="onShiftTotal">—</span>
+          <span class="ons-label-agents">agents</span>
+          <div class="ons-chips" id="onShiftChips">
+            <span class="ons-placeholder">Loading…</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Next Break ticker -->
+      <section class="sidebar-panel" id="nextBreakPanel" aria-label="Next break or lunch">
+        <p class="panel-label">Next Break / Lunch</p>
+        <div id="nextBreakContent">
+          <span class="ons-placeholder">Loading…</span>
+        </div>
+      </section>
+
+      <!-- On Break / Lunch Now widget -->
+      <section class="sidebar-panel" id="onBreakPanel" aria-label="Currently on break or lunch">
+        <p class="panel-label">On Break / Lunch</p>
+        <div class="onb-body">
+          <span class="onb-total" id="onBreakTotal">—</span>
+          <span class="ons-label-agents">agents</span>
+          <div class="ons-chips" id="onBreakChips"></div>
+          <div class="onb-list" id="onBreakList">
+            <span class="ons-placeholder">Loading…</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shift Types — reference / filter; styled as secondary (de-emphasized) -->
+      <section class="sidebar-panel sidebar-panel-ref" id="legendPanel" aria-label="Shift type filters">
+        <p class="panel-label panel-label-ref">Shift Types <span class="panel-label-hint">click to filter</span></p>
+        <div id="schedSidebarLegend" class="sched-sidebar-legend">
+          <div class="sched-sidebar-item" data-shift-filter="am" role="button" tabindex="0" aria-label="Filter to AM shift only" title="Filter: AM Shift only">
+            <span class="sched-sidebar-swatch sched-am"></span>
+            <span>AM Shift<small>6AM – 3PM</small></span>
+            <span class="sched-filter-cue" aria-hidden="true">⌕</span>
+          </div>
+          <div class="sched-sidebar-item" data-shift-filter="mid" role="button" tabindex="0" aria-label="Filter to Mid shift only" title="Filter: Mid Shift only">
+            <span class="sched-sidebar-swatch sched-mid"></span>
+            <span>Mid Shift<small>9AM–6PM / 12PM–9PM</small></span>
+            <span class="sched-filter-cue" aria-hidden="true">⌕</span>
+          </div>
+          <div class="sched-sidebar-item" data-shift-filter="night" role="button" tabindex="0" aria-label="Filter to Night shift only" title="Filter: Night Shift only">
+            <span class="sched-sidebar-swatch sched-night"></span>
+            <span>Night Shift<small>9PM – 6AM</small></span>
+            <span class="sched-filter-cue" aria-hidden="true">⌕</span>
+          </div>
+          <div class="sched-sidebar-item" data-shift-filter="vl" role="button" tabindex="0" aria-label="Filter to VL only" title="Filter: VL only">
+            <span class="sched-sidebar-swatch sched-vl"></span>
+            <span>VL</span>
+            <span class="sched-filter-cue" aria-hidden="true">⌕</span>
+          </div>
+          <div class="sched-sidebar-item" data-shift-filter="off" role="button" tabindex="0" aria-label="Filter to OFF only" title="Filter: OFF only">
+            <span class="sched-sidebar-swatch sched-off"></span>
+            <span>OFF</span>
+            <span class="sched-filter-cue" aria-hidden="true">⌕</span>
+          </div>
+          <p class="sched-filter-hint" id="shiftFilterHint"></p>
+        </div>
+      </section>
+    </aside>
+
+    <main class="hub-main">
+
+      <!-- Schedule section — always visible, no hidden class -->
+      <section class="sched-section" id="scheduleSection" aria-labelledby="schedTitle">
+
+        <!-- Top bar -->
+        <div class="sched-topbar">
+          <div class="sched-topbar-left">
+            <h3 class="sched-title" id="schedTitle">Shift Schedule</h3>
+            <span id="schedAgentCount" class="sched-agent-badge">0 agents</span>
+          </div>
+          <div class="sched-view-tabs" role="tablist" aria-label="View mode">
+            <button class="sched-view-btn is-active" data-sched-view="monthly" role="tab" aria-selected="true"  type="button">Monthly</button>
+            <button class="sched-view-btn"           data-sched-view="weekly"  role="tab" aria-selected="false" type="button">Weekly</button>
+            <button class="sched-view-btn"           data-sched-view="vl"      role="tab" aria-selected="false" type="button">VL Calendar</button>
+          </div>
+        </div>
+
+        <!-- Controls bar -->
+        <div class="sched-controls">
+
+          <!-- Group 1: Navigation -->
+          <div class="sched-ctrl-group">
+            <div class="sched-date-nav">
+              <button id="schedPrevBtn"    class="sched-nav-btn"   type="button" aria-label="Previous period">&#8249;</button>
+              <span   id="schedPeriodLabel" class="sched-period-label" aria-live="polite">—</span>
+              <button id="schedNextBtn"    class="sched-nav-btn"   type="button" aria-label="Next period">&#8250;</button>
+              <button id="schedTodayBtn"   class="sched-today-btn" type="button">Today</button>
+            </div>
+            <button id="schedRefreshBtn" class="sched-refresh-btn" type="button" aria-label="Refresh data"><span class="refresh-icon">↻</span> Refresh</button>
+            <span id="autoRefreshCountdown" class="auto-refresh-cd" title="Time until next auto-refresh" aria-label="Auto-refresh countdown"></span>
+          </div>
+
+          <!-- Group 2: Search -->
+          <input id="schedSearchInput" class="sched-search" type="search" placeholder="Search agent… (press / to focus)" aria-label="Search agents" />
+
+          <!-- Group 3: Team filter -->
+          <div class="sched-team-btns" role="group" aria-label="Filter by team">
+            <button class="sched-team-btn is-active" data-sched-team="all"      type="button">All Teams</button>
+            <button class="sched-team-btn"           data-sched-team="legacy"   type="button">LEGACY</button>
+            <button class="sched-team-btn"           data-sched-team="takahami" type="button">TAKAHAMI</button>
+            <button class="sched-team-btn"           data-sched-team="banyan"   type="button">BANYAN</button>
+          </div>
+
+          <!-- Group 4: Tools (pushed to right) -->
+          <div class="sched-toolbar-extras">
+            <span id="scheduleSaveStatus" class="schedule-save-status hidden" aria-live="polite"></span>
+            <span id="schedOnDeck" class="sched-on-deck hidden"></span>
+            <button id="schedDensityBtn" class="sched-density-btn" type="button" title="Toggle row density" aria-label="Toggle row density">⊞ Compact</button>
+            <button id="schedExportBtn"  class="sched-export-btn"  type="button" title="Export visible schedule as CSV" aria-label="Export CSV">⬇ CSV</button>
+          </div>
+
+        </div>
+
+        <!-- Dynamic content area -->
+        <div id="schedContent" class="sched-content"></div>
+
+        <p id="scheduleEmpty" class="schedule-empty hidden"></p>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

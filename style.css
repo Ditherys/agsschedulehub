@@ -1,0 +1,2417 @@
+/* ─── CSS Variables ────────────────────────────────────────────────────────── */
+:root {
+  --bg:           #edf5fb;
+  --surface:      #fff;
+  --surface-soft: #f2f8fc;
+  --line:         rgba(41, 155, 200, 0.14);
+  --text:         #1e3040;
+  --muted:        #5c7080;
+  --forest:       #2196c4;
+  --mint:         #6dc8ea;
+  --sage:         #d5edf7;
+  --gold:         #c5a55a;
+  --danger:       #a94842;
+  --shadow:       0 18px 34px rgba(30, 80, 120, 0.1);
+  --radius:       8px;
+  --ink:          #1e3040;   /* strong dark text — same hue as --text */
+}
+
+/* ─── Base reset ───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Utility */
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+/* ─── Hub chrome ───────────────────────────────────────────────────────────── */
+.hub-body { margin: 0; }
+
+.hub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  height: 52px;
+  background: var(--text);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.hub-brand {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.hub-type-nav {
+  display: flex;
+  gap: 0.2rem;
+  background: rgba(255,255,255,0.1);
+  border-radius: 7px;
+  padding: 0.15rem;
+}
+
+.hub-type-btn {
+  padding: 0.28rem 1rem;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+.hub-type-btn:hover    { background: rgba(255,255,255,0.15); color: #fff; }
+.hub-type-btn.is-active { background: #fff; color: var(--text); }
+
+/* (auto-refresh countdown style is in the polish section near the bottom) */
+
+/* ─── Dual timezone clocks ───────────────────────────────────────────────────── */
+.hub-clocks {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 1rem;
+  flex-shrink: 0;
+}
+.hub-clock {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 0.22rem 0.7rem;
+}
+.hub-clock-flag {
+  width: 24px;
+  height: auto;
+  border-radius: 3px;
+  flex-shrink: 0;
+  display: block;
+}
+.hub-clock-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.hub-clock-time {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hub-clock-date {
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .hub-clocks { display: none; }
+}
+
+/* ─── Hub shell ────────────────────────────────────────────────────────────── */
+.hub-shell {
+  display: flex;
+  height: calc(100vh - 52px);
+  overflow: hidden;
+}
+
+.hub-sidebar {
+  width: 195px;
+  flex-shrink: 0;
+  padding: 0.8rem;
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+.hub-main {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── On Shift Now widget ──────────────────────────────────────────────────── */
+#onShiftPanel { margin-bottom: 0.65rem; text-align: center; }
+.ons-body { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; }
+.ons-total {
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--forest);
+  letter-spacing: -0.02em;
+}
+.ons-label-agents {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: -0.1rem;
+}
+.ons-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  justify-content: center;
+  margin-top: 0.45rem;
+}
+.ons-chip {
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ons-am    { background: #bae6fd; color: #0c4a6e; }
+.ons-mid   { background: #fde68a; color: #78350f; }
+.ons-night { background: #c7d2fe; color: #3730a3; }
+.ons-placeholder { font-size: 0.65rem; color: var(--muted); font-style: italic; }
+
+/* ─── On Break / Lunch Now widget ──────────────────────────────────────────── */
+.onb-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+.onb-total {
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #b45309;  /* amber-700 — warm, distinct from the green On Shift count */
+}
+.onb-chip-break { background: #bae6fd; color: #0c4a6e; }
+.onb-chip-lunch { background: #fde68a; color: #78350f; }
+
+/* Agent list */
+.onb-list {
+  width: 100%;
+  margin-top: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-height: 180px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.onb-agent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.3rem 0.5rem;
+  background: rgba(180,83,9,0.05);
+  border-left: 2px solid #f59e0b;
+  border-radius: 4px;
+}
+.onb-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.onb-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.onb-badge {
+  font-size: 0.57rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.onb-break { background: #bae6fd; color: #0c4a6e; }
+.onb-lunch { background: #fde68a; color: #78350f; }
+.onb-until {
+  font-size: 0.6rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ─── Sidebar company logo ─────────────────────────────────────────────────── */
+.sidebar-logo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem 0.25rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.85rem;
+}
+.sidebar-logo {
+  width: 100%;
+  max-width: 96px;
+  height: auto;
+  display: block;
+}
+
+/* ─── Sidebar panel ────────────────────────────────────────────────────────── */
+.sidebar-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  box-shadow: var(--shadow);
+}
+
+.panel-label {
+  margin: 0 0 0.65rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ─── Schedule section fills hub main ─────────────────────────────────────── */
+.hub-main .sched-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+  padding: 0;
+}
+
+.hub-main .sched-content {
+  flex: 1;
+  overflow: auto;   /* single scroll source for both axes — eliminates the two-container conflict */
+}
+
+/* ─── Schedule section ─────────────────────────────────────────────────────── */
+.sched-section {
+  padding: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* ── Top bar ── */
+.sched-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem;
+  background: var(--text);
+  color: #fff;
+  position: relative;   /* establishes stacking context so table rows can't paint over it */
+  z-index: 95;
+}
+.sched-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.sched-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+.sched-agent-badge {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.15);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+}
+.sched-refresh-btn {
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.sched-refresh-btn:hover { background: #e8f3fa; border-color: rgba(41,155,200,0.35); }
+
+/* View tabs */
+.sched-view-tabs {
+  display: flex;
+  gap: 0.2rem;
+  background: rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 0.15rem;
+}
+.sched-view-btn {
+  padding: 0.22rem 0.75rem;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.sched-view-btn:hover    { color: #fff; }
+.sched-view-btn.is-active { background: #fff; color: var(--text); }
+
+/* ── Controls bar ── */
+.sched-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--line);
+  position: relative;   /* stacking context — keeps rows from bleeding through on scroll */
+  z-index: 90;
+}
+
+/* Date navigation */
+.sched-date-nav { display: flex; align-items: center; gap: 0.25rem; }
+.sched-nav-btn {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.sched-nav-btn:hover { background: var(--sage); }
+.sched-period-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  min-width: 130px;
+  text-align: center;
+}
+.sched-today-btn {
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.sched-today-btn:hover { background: var(--sage); }
+
+/* On deck badge */
+.sched-on-deck {
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(34,197,94,0.12);
+  color: #166534;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Search */
+.sched-search {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface);
+  min-width: 170px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.sched-search:focus { border-color: var(--forest); }
+
+/* Team filter pills */
+.sched-team-btns { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.sched-team-btn {
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(33,150,196,0.25);
+  background: transparent;
+  color: var(--forest);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.sched-team-btn:hover     { background: rgba(33,150,196,0.08); }
+.sched-team-btn.is-active { background: var(--forest); color: #fff; border-color: var(--forest); }
+
+/* Save status pill */
+.schedule-save-status {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.schedule-save-info { background: rgba(33,150,196,0.1);  color: var(--forest); }
+.schedule-save-ok   { background: rgba(33,150,196,0.15); color: #1a5272; }
+.schedule-save-err  { background: rgba(169,72,66,0.12);  color: var(--danger); }
+
+/* ── Content area ── */
+.sched-content { overflow: auto; }
+.sched-loading { padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+/* ── Shift type colors ── */
+.sched-am    { background: #bae6fd; color: #0c4a6e; font-weight: 600; }
+.sched-mid   { background: #fde68a; color: #78350f; font-weight: 600; }
+.sched-night { background: #c7d2fe; color: #3730a3; font-weight: 600; }
+.sched-vl    { background: #fed7aa; color: #9a3412; font-weight: 600; }
+.sched-off   { background: #f3f4f6; color: #9ca3af; font-weight: 400; font-style: italic; }
+.sched-empty { background: transparent; }
+.sched-shift { background: #d8edf8; color: #1a4c6e; font-weight: 600; } /* fallback */
+
+/* ── Matrix table (monthly) ── */
+.schedule-table-wrap {
+  /* overflow & max-height removed — .hub-main .sched-content is the sole scroll container */
+}
+
+.sched-matrix {
+  border-collapse: separate;  /* fixes sticky-header transparency bug caused by shared borders */
+  border-spacing: 0;          /* cells still touch — visually identical to collapse */
+  font-size: 0.72rem;
+  white-space: nowrap;
+  table-layout: fixed; /* equal-width columns; content that overflows is clipped */
+  /* no width: 100% — monthly table is exactly (agent-col + N×date-col) wide and scrolls */
+}
+
+/* Weekly has only 7 date cols — fill the container width, distribute equally */
+.sched-matrix.sched-weekly { width: 100%; }
+
+/* Sticky agent name column — background MUST be solid/opaque */
+.sched-matrix .sched-agent-col,
+.sched-matrix .sched-agent-name {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #fff;
+  text-align: left;
+  padding: 0.3rem 0.65rem;
+  min-width: 150px;
+  max-width: 190px;
+  width: 170px;
+  border-right: 2px solid rgba(33,150,196,0.3);
+  border-bottom: 1px solid rgba(33,150,196,0.1);
+  font-weight: 600;
+  overflow: hidden;
+}
+
+/* Header "Agent" cell: single-line with ellipsis */
+.sched-matrix .sched-agent-col {
+  z-index: 3;
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Body cells: flex column so the team badge always renders below the name */
+.sched-matrix .sched-agent-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  white-space: normal;
+}
+
+/* Name text inside body cell gets ellipsis, badge is a separate flex child */
+.sched-name-text {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Corner cell: sticky in both directions (highest z-index) */
+.sched-matrix thead th.sched-agent-col {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 30;                                   /* raised from 6 — above all other sticky cells */
+  background: var(--surface);
+  border-right: 2px solid rgba(33,150,196,0.3); /* override the thin thead border */
+}
+
+/* Team label badges */
+.sched-team-label {
+  display: inline-block;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 1px 5px 2px;
+  border-radius: 3px;
+  margin-top: 3px;
+  vertical-align: top;
+  background: rgba(33,150,196,0.1);
+  color: var(--forest, #2196c4);
+}
+.sched-team-legacy   { background: #dbeafe; color: #1e40af; }
+.sched-team-takahami { background: #fef9c3; color: #854d0e; }
+.sched-team-banyan   { background: #ede9fe; color: #5b21b6; }
+
+/* Team section divider rows */
+.sched-team-divider-cell {
+  background: var(--surface-soft, #f1f5f9) !important;
+  color: var(--forest, #2196c4);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem !important;
+  border-top: 2px solid rgba(33,150,196,0.25);
+  position: sticky;
+  left: 0;
+}
+
+/* Row striping for odd agent rows (sched-odd set in JS, unaffected by divider row count) */
+.sched-odd > .sched-empty { background-color: rgba(33,150,196,0.025); }
+
+/* Header rows — solid background required for sticky (no bleed-through) */
+.sched-matrix thead th {
+  position: sticky;
+  top: 0;
+  z-index: 20;                     /* raised from 4 — paints above all body cells */
+  background: #eef7fc;
+  border-top: 1px solid #1e3040;   /* new — table's top edge */
+  border-bottom: 1px solid #1e3040;
+  border-right: 1px solid #1e3040;
+  padding: 0.28rem 0.25rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* Date-number row has no bottom border — the day-name row below is the header/body separator */
+.sched-matrix thead th.sched-date-num { border-bottom: none; }
+/* Fixed column width drives equal sizing in table-layout:fixed.
+   Wide enough for "7:30PM-4:30AM" (longest expected value). */
+.sched-date-num { font-size: 0.72rem; width: 90px; }
+
+/* Day-name row is the SECOND thead row — must sit below first */
+.sched-matrix thead th.sched-day-name {
+  top: 2.4rem; /* safe fallback — JS sets exact px value after render (date row + chips) */
+}
+.sched-day-name { font-size: 0.6rem; color: var(--muted); font-weight: 500; }
+
+/* Today column */
+.sched-today-col { background: rgba(55,48,163,0.07) !important; }
+/* Today column in header must be solid (sticky header = bleed-through otherwise) */
+.sched-matrix thead th.sched-today-col { background: #edeef8 !important; }
+.sched-today-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--text);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+/* Body rows alternating */
+/* Agent name column: solid tint (sticky — must not be semi-transparent) */
+.sched-matrix tbody tr.sched-odd .sched-agent-name { background: #f0f9fc; }
+/* Data cells: only tint blank cells — never override shift-type colors */
+.sched-matrix tbody tr:nth-child(even) td.sched-empty,
+.sched-matrix tbody tr:nth-child(even) td.sched-shift {
+  background: rgba(33,150,196,0.025);
+}
+
+/* Shift cells — right + bottom only avoids doubled lines with border-separate */
+.sched-cell {
+  padding: 0.2rem 0.25rem;
+  text-align: center;
+  cursor: pointer;
+  border-right:  1px solid rgba(33,150,196,0.13);
+  border-bottom: 1px solid rgba(33,150,196,0.13);
+  transition: outline 0.1s;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sched-cell:hover:not(.sched-cell-editing) {
+  outline: 2px solid rgba(33,150,196,0.45);
+  outline-offset: -2px;
+}
+/* Global tbody tr:hover td has higher specificity than .sched-am/.sched-mid etc.
+   Override per shift type to preserve colors on hover. */
+.sched-matrix tbody tr:hover td.sched-am    { background: #bae6fd; }
+.sched-matrix tbody tr:hover td.sched-mid   { background: #fde68a; }
+.sched-matrix tbody tr:hover td.sched-night { background: #c7d2fe; }
+.sched-matrix tbody tr:hover td.sched-vl    { background: #fed7aa; }
+.sched-matrix tbody tr:hover td.sched-off   { background: #f3f4f6; }
+
+/* ─── Focus cell: cross-highlight ───────────────────────────────────────────── */
+
+/* Agent name — base lock (beats all non-!important shift-color rules) */
+.sched-matrix tbody td.sched-agent-name {
+  background: #fff !important;
+}
+.sched-matrix tbody tr.sched-odd td.sched-agent-name {
+  background: #f0f9fc !important;
+}
+/* Agent name — row hover indicator. Both rules are !important; this one wins because
+   it has higher specificity (tr:hover td vs td). Yellow shift rules have no !important
+   so they can never override either rule above. */
+.sched-matrix tbody tr:hover td.sched-agent-name {
+  background: #b8dff0 !important;   /* clear, readable blue-grey tint */
+}
+
+/* 1. Hovered shift cell — visible ring so the focused cell is obvious */
+.sched-matrix tbody .sched-cell:hover:not(.sched-cell-editing) {
+  outline: 2px solid rgba(33,150,196,0.80);
+  outline-offset: -2px;
+  background-color: rgba(33,150,196,0.16) !important;
+  z-index: 1;
+}
+
+/* 2. Date + day-name headers — column indicator.
+   Base header is #eef7fc so we use a solid contrasting colour, not an overlay. */
+.sched-matrix thead th.sched-col-hover {
+  background: #9dd0eb !important;   /* visible medium-blue, stands out on #eef7fc */
+  color: #0d3f5a;
+  box-shadow: inset 0 -3px 0 #4ba8d4;
+}
+
+/* Inline editing */
+.sched-cell-editing, td.sched-cell.sched-cell-editing {
+  padding: 0;
+  outline: 2px solid var(--forest) !important;
+  outline-offset: -2px;
+  background: #fff !important;
+}
+.sched-edit-input {
+  width: 100%;
+  min-width: 42px;
+  padding: 0.2rem 0.2rem;
+  border: none;
+  background: transparent;
+  font-size: 0.72rem;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  outline: none;
+}
+
+/* ── Weekly view ── */
+.sched-weekly .sched-wk-head {
+  padding: 0.4rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  /* border-right already set by thead th rule above */
+}
+.sched-wk-date { font-size: 0.65rem; font-weight: 500; color: var(--muted); }
+.sched-wk-cell { min-height: 44px; font-size: 0.78rem; padding: 0.4rem 0.3rem; }
+
+/* ── VL Calendar ── */
+.sched-vl-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.6rem 1rem 0.3rem;
+}
+.sched-vl-count { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.sched-vl-cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+  padding: 0.4rem 0.8rem 0.8rem;
+}
+.sched-cal-head {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0;
+}
+.sched-cal-day {
+  min-height: 72px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.7rem;
+}
+.sched-cal-blank { background: transparent; border-color: transparent; }
+.sched-cal-num {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+.sched-cal-day.is-today .sched-cal-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--text);
+  color: #fff;
+  font-size: 0.72rem;
+  margin-bottom: 0.25rem;
+}
+.sched-cal-vl-name {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #9a3412;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+
+/* ── Sidebar legend ── */
+.sched-sidebar-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.2rem 0 0.4rem;
+}
+.sched-sidebar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.sched-sidebar-item > span:last-child { display: flex; flex-direction: column; }
+.sched-sidebar-item small {
+  font-size: 0.63rem;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 1px;
+}
+.sched-sidebar-swatch {
+  display: inline-block;
+  width: 13px; height: 13px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+.sched-sidebar-swatch.sched-am    { background: #bae6fd; }
+.sched-sidebar-swatch.sched-mid   { background: #fde68a; }
+.sched-sidebar-swatch.sched-night { background: #c7d2fe; }
+.sched-sidebar-swatch.sched-vl    { background: #fed7aa; }
+.sched-sidebar-swatch.sched-off   { background: #f3f4f6; }
+
+/* ── Empty / error ── */
+.sched-empty-msg,
+.schedule-empty {
+  text-align: center;
+  padding: 1.5rem 2rem;
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.6;
+}
+.schedule-empty a { color: var(--forest); }
+
+/* ─── Card day view (Breaks & Lunches) ────────────────────────────────────── */
+
+.card-view-wrapper {
+  padding: 0 0 1.5rem;
+  min-height: 100%;
+}
+
+/* ── Day header row (tabs + view toggle) ── */
+.card-day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 0 1rem;
+  gap: 0.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(30,80,120,0.06);
+}
+
+/* ── Day tabs ── */
+.card-day-tabs {
+  display: flex;
+  gap: 0;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.card-day-tabs::-webkit-scrollbar { display: none; }
+
+.card-day-tab {
+  padding: 0.75rem 0.9rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+.card-day-tab:hover:not(.no-data) { color: var(--text); }
+.card-day-tab.no-data { opacity: 0.38; cursor: default; }
+.card-day-tab.is-active {
+  color: var(--text);
+  border-bottom-color: var(--text);
+  font-weight: 700;
+  background: transparent;
+}
+.card-day-tab.is-today { color: var(--forest); }
+.card-day-tab.is-active.is-today { border-bottom-color: var(--forest); }
+
+/* ── Daily/Weekly view toggle ── */
+.bl-view-toggle {
+  display: flex;
+  gap: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.bl-view-btn {
+  padding: 0.28rem 0.75rem;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.73rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.bl-view-btn.is-active { background: var(--surface-soft); color: var(--text); }
+
+/* ── Summary line ── */
+.cards-summary {
+  padding: 0.45rem 1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.cards-summary strong { color: var(--text); }
+.summary-chip { display: inline-flex; align-items: center; gap: 0.25rem; }
+.summary-working strong { color: #15803d; }
+.summary-off strong { color: var(--muted); }
+.summary-sep { color: rgba(0,0,0,0.2); font-size: 0.7rem; }
+.summary-pct {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--forest);
+  background: rgba(33,150,196,0.1);
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+}
+
+/* ── Section headers ── */
+.cards-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 1rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--forest);
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--line);
+  margin-top: 0.5rem;
+}
+.cards-section-off { color: var(--muted); margin-top: 0.9rem; }
+
+/* ─── B&L Day Table ───────────────────────────────────────────────────────── */
+.bl-table-wrap {
+  overflow-x: auto;
+  padding: 0 0 0.75rem;
+}
+.bl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  min-width: 700px;
+}
+
+/* Header */
+.bl-table thead tr {
+  background: var(--surface-soft);
+  border-bottom: 2px solid var(--line);
+}
+.bl-table thead th {
+  padding: 0.52rem 0.85rem;
+  text-align: left;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.bl-th-name    { width: 18%; }
+.bl-th-team    { width: 10%; }
+.bl-th-shift   { width: 17%; }
+.bl-th-time    { width: 18%; }
+.bl-th-lunch   { border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+.bl-th-actions { width: 2.5rem; }
+
+/* Body rows */
+.bl-table tbody tr {
+  border-bottom: 1px solid var(--line);
+  transition: background 0.1s;
+}
+.bl-table tbody tr:hover { background: rgba(33,150,196,0.05); }
+.bl-table tbody tr:last-child { border-bottom: none; }
+
+/* Team accent — left border stripe */
+.bl-row-legacy   { border-left: 3px solid #2196c4; }
+.bl-row-takahami { border-left: 3px solid #0d9488; }
+.bl-row-banyan   { border-left: 3px solid #8b5cf6; }
+
+/* On-shift row — subtle green wash */
+.bl-row-onshift { background: rgba(34,197,94,0.04) !important; }
+
+/* Cells */
+.bl-table td {
+  padding: 0.55rem 0.85rem;
+  vertical-align: middle;
+}
+.bl-td-name {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.bl-td-team { white-space: nowrap; }
+.bl-team-badge {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.bl-team-legacy   { background: #dbeafe; color: #1e40af; }
+.bl-team-takahami { background: #ccfbf1; color: #0f766e; }
+.bl-team-banyan   { background: #ede9fe; color: #5b21b6; }
+
+/* Shift cell */
+.bl-td-shift { min-width: 155px; }
+.bl-shift-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.bl-shift-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.bl-shift-dot-am    { background: #bae6fd; border: 2px solid #0369a1; }
+.bl-shift-dot-mid   { background: #fde68a; border: 2px solid #92400e; }
+.bl-shift-dot-night { background: #c7d2fe; border: 2px solid #3730a3; }
+
+.bl-shift-time { font-weight: 500; color: var(--muted); font-size: 0.79rem; }
+.bl-shift-am    { color: #0c4a6e !important; font-weight: 600 !important; }
+.bl-shift-mid   { color: #78350f !important; font-weight: 600 !important; }
+.bl-shift-night { color: #3730a3 !important; font-weight: 600 !important; }
+
+/* Break / Lunch cells */
+.bl-td-time {
+  min-width: 150px;
+}
+.bl-td-time.bl-td-empty { color: var(--muted); opacity: 0.45; text-align: center; }
+.bl-td-time.is-now { background: rgba(34,197,94,0.08); }
+.bl-td-lunch {
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+.bl-cell-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.bl-time-val {
+  font-size: 0.79rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+.bl-time-dur {
+  font-size: 0.63rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.bl-td-actions { text-align: center; }
+
+/* ── Agent cards grid ── */
+.agent-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+/* ── Individual agent card ── */
+.agent-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(30,80,120,0.06);
+  transition: box-shadow 0.15s, transform 0.1s;
+}
+.agent-card:hover {
+  box-shadow: 0 4px 14px rgba(30,80,120,0.12);
+  transform: translateY(-1px);
+}
+
+/* Team color accents — left border + background tint */
+.agent-card-legacy   { border-left: 3px solid #2196c4; }
+.agent-card-takahami { border-left: 3px solid #0d9488; }
+.agent-card-banyan   { border-left: 3px solid #8b5cf6; background: #f5f3ff; }
+
+/* Shift time row (below card header) */
+.agent-card-shift {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.75rem 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.card-shift-icon {
+  flex-shrink: 0;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--muted);
+}
+.card-shift-time { font-weight: 500; }
+
+/* Card header */
+.agent-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem 0.45rem;
+  border-bottom: 1px solid var(--line);
+}
+.agent-card-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+  flex: 1;
+  min-width: 0;
+}
+.agent-card-team {
+  flex-shrink: 0;
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Team badge colors (fallback when no logo) */
+.agent-team-badge {
+  flex-shrink: 0;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.agent-team-legacy,   .agent-team-badge.agent-team-legacy   { background: #dbeafe; color: #1e40af; }
+.agent-team-takahami, .agent-team-badge.agent-team-takahami { background: #ccfbf1; color: #0f766e; }
+.agent-team-banyan,   .agent-team-badge.agent-team-banyan   { background: #ede9fe; color: #5b21b6; }
+
+/* Card times */
+.agent-card-times {
+  padding: 0.4rem 0.75rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.card-time-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+}
+.card-time-empty { color: var(--muted); font-style: italic; }
+
+/* Icons — simple geometric shapes in CSS */
+.card-time-icon {
+  flex-shrink: 0;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cti-break {
+  background: rgba(33,150,196,0.15);
+  outline: 2px solid rgba(33,150,196,0.3);
+  outline-offset: -1px;
+}
+.cti-lunch {
+  background: rgba(197,165,90,0.2);
+  outline: 2px solid rgba(197,165,90,0.4);
+  outline-offset: -1px;
+  border-radius: 3px;
+}
+
+.card-time-label {
+  width: 62px;
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.card-time-value {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+/* ── Day-off row ── */
+.agent-off-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem 0.75rem;
+}
+.agent-off-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem 0.22rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.73rem;
+}
+.agent-off-name { font-weight: 600; color: var(--muted); }
+.agent-off-badge {
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* ─── Weekly view (Breaks & Lunches) ──────────────────────────────────────── */
+.bl-weekly-wrapper { padding: 0 0 2rem; }
+
+.bl-weekly-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.bl-weekly-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+}
+
+
+/* ─── Copy button ──────────────────────────────────────────────────────────── */
+.agent-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+.card-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px; height: 24px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+.card-copy-btn:hover  { background: var(--sage); color: var(--text); border-color: var(--forest); }
+.card-copy-btn.copied { background: #dcfce7; color: #15803d; border-color: #86efac; }
+
+/* ─── Duration badge ───────────────────────────────────────────────────────── */
+.card-time-dur {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.wk-time-dur {
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* ─── Search highlight ─────────────────────────────────────────────────────── */
+mark.search-hl {
+  background: #fde68a;
+  color: #78350f;
+  border-radius: 2px;
+  padding: 0 1px;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* ─── Collapsible Day-Off section ──────────────────────────────────────────── */
+.cards-off-toggle {
+  cursor: pointer;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.cards-off-toggle:hover { background: #e8eef3; }
+.off-toggle-arrow {
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.2s;
+  color: var(--muted);
+}
+.off-toggle-arrow.is-collapsed { transform: rotate(-90deg); }
+.agent-off-grid.is-collapsed   { display: none !important; }
+
+/* ─── Better empty-day state ───────────────────────────────────────────────── */
+.sched-empty-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  gap: 0.55rem;
+}
+.sched-empty-day-icon { font-size: 2rem; line-height: 1; }
+.sched-empty-day-msg  { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+
+/* ─── Shift type colors — daily cards ─────────────────────────────────────── */
+.agent-card-shift.shift-am    .card-shift-time { color: #0c4a6e; font-weight: 600; }
+.agent-card-shift.shift-mid   .card-shift-time { color: #78350f; font-weight: 600; }
+.agent-card-shift.shift-night .card-shift-time { color: #3730a3; font-weight: 600; }
+.agent-card-shift.shift-am    .card-shift-icon { border-color: #0c4a6e; }
+.agent-card-shift.shift-mid   .card-shift-icon { border-color: #78350f; }
+.agent-card-shift.shift-night .card-shift-icon { border-color: #3730a3; }
+
+/* ─── Shift type colors — weekly view ─────────────────────────────────────── */
+.wk-shift-am    { color: #0c4a6e !important; font-weight: 600; }
+.wk-shift-mid   { color: #78350f !important; font-weight: 600; }
+.wk-shift-night { color: #3730a3 !important; font-weight: 600; }
+
+/* ─── Responsive ───────────────────────────────────────────────────────────── */
+/* ─── Density / Compact mode ────────────────────────────────────────────────── */
+.sched-matrix.sched-compact { font-size: 0.65rem; }
+.sched-matrix.sched-compact .sched-cell {
+  padding: 0.1rem 0.18rem;
+}
+.sched-matrix.sched-compact .sched-agent-name {
+  padding: 0.15rem 0.5rem;
+}
+.sched-matrix.sched-compact thead th {
+  padding: 0.18rem 0.2rem;
+}
+.sched-matrix.sched-compact .sched-date-num { width: 72px; }
+
+/* ─── Density & Export buttons ──────────────────────────────────────────────── */
+.sched-toolbar-extras {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+.sched-density-btn,
+.sched-export-btn {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+.sched-density-btn:hover { background: var(--sage); border-color: var(--forest); }
+.sched-export-btn        { color: var(--forest); border-color: rgba(33,150,196,0.3); }
+.sched-export-btn:hover  { background: rgba(33,150,196,0.08); border-color: var(--forest); }
+
+/* ─── Headcount chips (date header row) ─────────────────────────────────────── */
+.sched-hc-chips {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 3px;
+  flex-wrap: wrap;
+}
+.hc-chip {
+  display: inline-block;
+  font-size: 0.52rem;
+  font-weight: 800;
+  padding: 0 3px;
+  border-radius: 3px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.hc-am    { background: #bae6fd; color: #0c4a6e; }
+.hc-mid   { background: #fde68a; color: #78350f; }
+.hc-night { background: #c7d2fe; color: #3730a3; }
+
+/* ─── Coverage gap highlight ────────────────────────────────────────────────── */
+.sched-matrix thead th.sched-gap-col {
+  background: rgba(251,113,133,0.12) !important;
+  color: #9f1239;
+}
+.sched-matrix thead th.sched-gap-col .sched-hc-chips::after {
+  content: "—";
+  font-size: 0.52rem;
+  color: #9f1239;
+  font-weight: 700;
+}
+
+/* ─── Legend filter (sidebar) ───────────────────────────────────────────────── */
+.sched-sidebar-item[data-shift-filter] {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 3px 5px;
+  margin: -3px -5px;
+  transition: background 0.15s;
+  outline: none;
+}
+.sched-sidebar-item[data-shift-filter]:hover  { background: var(--sage); }
+.sched-sidebar-item[data-shift-filter]:focus-visible { outline: 2px solid var(--forest); outline-offset: 1px; }
+.sched-sidebar-item[data-shift-filter].is-active {
+  background: var(--sage);
+  box-shadow: inset 0 0 0 2px var(--forest);
+}
+.sched-filter-hint {
+  margin: 0.45rem 0 0;
+  font-size: 0.6rem;
+  color: var(--forest);
+  font-weight: 600;
+  line-height: 1.4;
+  min-height: 0;
+}
+.sched-filter-hint:empty { display: none; }
+
+/* ─── Skeleton loader ───────────────────────────────────────────────────────── */
+@keyframes skel-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.sched-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.75rem 1rem;
+}
+.skel-row {
+  display: flex;
+  gap: 3px;
+  animation: skel-shimmer 1.6s linear infinite;
+  animation-delay: calc(var(--skel-i, 0) * 0.07s);
+  opacity: calc(1 - var(--skel-i, 0) * 0.06);
+}
+.skel-cell {
+  height: 28px;
+  border-radius: 4px;
+  background: linear-gradient(90deg,
+    rgba(33,150,196,0.08) 25%,
+    rgba(33,150,196,0.18) 50%,
+    rgba(33,150,196,0.08) 75%
+  );
+  background-size: 200% 100%;
+  flex-shrink: 0;
+}
+.skel-name { width: 160px; }
+.skel-data { width: 82px; }
+
+/* ─── Agent quick-view panel ─────────────────────────────────────────────────── */
+.agent-quick-view {
+  position: fixed;
+  z-index: 500;
+  width: 210px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(30,80,120,0.18);
+  overflow: hidden;
+  font-size: 0.78rem;
+}
+.aqv-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--text);
+  color: #fff;
+}
+.aqv-name {
+  flex: 1;
+  font-weight: 700;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.aqv-header .sched-team-label { flex-shrink: 0; color: inherit; opacity: 0.85; }
+.aqv-close {
+  margin-left: 2px;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: background 0.15s;
+}
+.aqv-close:hover { background: rgba(255,255,255,0.15); color: #fff; }
+.aqv-week-label {
+  padding: 0.3rem 0.65rem 0.2rem;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.aqv-days {
+  padding: 0 0.5rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.aqv-day-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.15rem;
+  border-radius: 5px;
+}
+.aqv-day-label {
+  width: 28px;
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.aqv-day-val {
+  flex: 1;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+/* ─── Undo toast ────────────────────────────────────────────────────────────── */
+.undo-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #1e3040;
+  color: #fff;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+  font-size: 0.78rem;
+  z-index: 600;
+  opacity: 0;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.undo-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+.undo-toast-msg { flex: 1; }
+.undo-toast-btn {
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: transparent;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.undo-toast-btn:hover { background: rgba(255,255,255,0.15); }
+.undo-toast-close {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.55);
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+.undo-toast-close:hover { color: #fff; }
+
+/* ─── Sticky summary bar (B&L day view) ─────────────────────────────────────── */
+.cards-summary {
+  position: sticky;
+  top: 49px;   /* below .card-day-header which is sticky at top:0 */
+  z-index: 9;
+}
+
+/* ─── Per-team section (B&L weekly view) ────────────────────────────────────── */
+.wk-team-section { margin-bottom: 1.25rem; }
+
+/* ─── Weekly matrix table ────────────────────────────────────────────────────── */
+.wk-matrix-wrap {
+  overflow-x: auto;
+}
+.wk-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  min-width: 820px;
+}
+
+/* Header row */
+.wk-matrix thead tr {
+  background: var(--surface-soft);
+  border-bottom: 2px solid var(--line);
+}
+.wk-mcol-name-hd {
+  padding: 0.45rem 0.85rem;
+  text-align: left;
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  width: 160px;
+  min-width: 140px;
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--surface-soft);
+}
+.wk-mcol-day {
+  padding: 0.45rem 0.5rem;
+  text-align: center;
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  width: calc((100% - 160px) / 7);
+}
+.wk-col-today {
+  background: rgba(33,150,196,0.07) !important;
+}
+.wk-today-pill {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  background: var(--forest);
+  color: #fff;
+  padding: 1px 5px;
+  border-radius: 999px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Body rows */
+.wk-matrix tbody tr {
+  border-bottom: 1px solid var(--line);
+  transition: background 0.1s;
+}
+.wk-matrix tbody tr:last-child { border-bottom: none; }
+.wk-matrix tbody tr:hover { background: rgba(33,150,196,0.04); }
+
+/* Team left-border accent */
+.wk-mrow-legacy   { border-left: 3px solid #2196c4; }
+.wk-mrow-takahami { border-left: 3px solid #0d9488; }
+.wk-mrow-banyan   { border-left: 3px solid #8b5cf6; }
+
+/* Agent name cell — sticky */
+.wk-mcol-name {
+  padding: 0.55rem 0.85rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--ink);
+  white-space: nowrap;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.wk-mrow-legacy   .wk-mcol-name { background: #fff; }
+.wk-mrow-takahami .wk-mcol-name { background: #fff; }
+.wk-mrow-banyan   .wk-mcol-name { background: #fff; }
+.wk-matrix tbody tr:hover .wk-mcol-name { background: #f0f7fc; }
+
+/* Day cells */
+.wk-mcell {
+  padding: 0.45rem 0.55rem;
+  vertical-align: top;
+  border-left: 1px solid var(--line);
+  min-width: 110px;
+}
+.wk-mcell-off {
+  background: var(--surface-soft);
+  text-align: center;
+  vertical-align: middle;
+}
+.wk-off-dash {
+  color: var(--muted);
+  opacity: 0.4;
+  font-size: 0.9rem;
+}
+
+/* Shift time inside cell */
+.wk-mcell-shift {
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 0.28rem;
+  white-space: nowrap;
+}
+.wk-mshift-am    { color: #0c4a6e; }
+.wk-mshift-mid   { color: #78350f; }
+.wk-mshift-night { color: #3730a3; }
+
+/* Break/lunch time rows inside cell */
+.wk-mcell-time {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  line-height: 1.5;
+}
+.wk-mcell-time.is-now { color: #15803d; font-weight: 600; }
+.wk-mct-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  min-width: 1.6rem;
+  flex-shrink: 0;
+}
+.wk-mcell-time.is-now .wk-mct-label { color: #15803d; }
+.wk-mct-val {
+  font-size: 0.69rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.wk-team-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.42rem 1rem;
+  background: var(--surface-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.7rem;
+  position: sticky;
+  top: 0;
+  z-index: 8;
+}
+.wk-team-name {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.wk-team-stats {
+  color: var(--muted);
+  font-size: 0.68rem;
+  flex-shrink: 0;
+}
+.wk-team-progress-wrap {
+  flex: 1;
+  height: 5px;
+  background: rgba(33,150,196,0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.wk-team-progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+.wk-team-header-legacy   .wk-team-name { color: #1e40af; }
+.wk-team-pb-legacy   { background: #2196c4; }
+.wk-team-header-takahami .wk-team-name { color: #0f766e; }
+.wk-team-pb-takahami { background: #0d9488; }
+.wk-team-header-banyan   .wk-team-name { color: #5b21b6; }
+.wk-team-pb-banyan   { background: #8b5cf6; }
+
+/* ─── Team logos (card + off-pill + weekly) ──────────────────────────────────── */
+.card-team-logo {
+  display: block;
+  height: 22px;
+  width: auto;
+  max-width: 72px;
+  object-fit: contain;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.off-pill-logo {
+  display: block;
+  height: 14px;
+  width: auto;
+  max-width: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+.wk-team-logo {
+  display: block;
+  height: 22px;
+  width: auto;
+  max-width: 80px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* ─── ON SHIFT badge ─────────────────────────────────────────────────────────── */
+.badge-on-shift {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+  border-radius: 999px;
+  padding: 1px 6px;
+  margin-left: 0.4rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.agent-card-shift.is-on-shift {
+  background: rgba(34,197,94,0.06);
+  border-radius: 4px;
+}
+.agent-card.card-on-shift {
+  outline: 2px solid rgba(34,197,94,0.35);
+  outline-offset: -2px;
+}
+
+/* ─── NOW badge (active break/lunch) ────────────────────────────────────────── */
+.badge-now {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: #22c55e;
+  color: #fff;
+  border-radius: 999px;
+  padding: 1px 5px;
+  margin-left: 0.3rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  animation: now-pulse 1.8s ease-in-out infinite;
+}
+@keyframes now-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.65; }
+}
+.card-time-row.is-now {
+  background: rgba(34,197,94,0.07);
+  border-radius: 5px;
+  padding: 2px 4px;
+  margin: 0 -4px;
+}
+.card-time-row.is-now .card-time-value { color: #15803d; font-weight: 700; }
+
+/* ─── Print styles ──────────────────────────────────────────────────────────── */
+@media print {
+  .hub-header,
+  .hub-sidebar,
+  .sched-controls,
+  .sched-topbar .sched-view-tabs,
+  .sched-topbar .sched-refresh-btn,
+  .sched-toolbar-extras,
+  .schedExportBtn,
+  .card-day-header .bl-view-toggle { display: none !important; }
+  .hub-shell { display: block; height: auto; overflow: visible; }
+  .hub-main  { overflow: visible; }
+  .sched-section { overflow: visible; box-shadow: none; }
+  .sched-content { overflow: visible; }
+  .schedule-table-wrap { overflow: visible; max-height: none; }
+  .sched-matrix thead th { position: static; }
+  .sched-matrix .sched-agent-name,
+  .sched-matrix .sched-agent-col { position: static; }
+  .agent-cards-grid { grid-template-columns: repeat(2, 1fr); break-inside: avoid; }
+  .agent-card { break-inside: avoid; }
+}
+
+/* agent-cards-grid uses auto-fill minmax — no fixed breakpoint needed at 900px */
+@media (max-width: 600px) {
+  .hub-sidebar { display: none; }
+  .hub-shell   { height: calc(100vh - 52px); }
+  .sched-controls { gap: 0.35rem; padding: 0.4rem 0.6rem; }
+  .sched-search   { min-width: 130px; }
+  .agent-cards-grid { grid-template-columns: 1fr; }
+  .hub-type-btn { padding: 0.28rem 0.6rem; font-size: 0.75rem; }
+}
+
+/* ─── Day tab working-count badge ────────────────────────────────────────────── */
+.day-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 5px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  background: var(--forest);
+  color: #fff;
+  border-radius: 999px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  vertical-align: middle;
+  line-height: 1;
+}
+.card-day-tab.is-active .day-tab-count { background: #fff; color: var(--forest); }
+
+/* ─── B&L daily export button ────────────────────────────────────────────────── */
+.bl-export-btn {
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 0.18rem 0.6rem;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.12s, color 0.12s;
+}
+.bl-export-btn:hover { background: var(--forest); color: #fff; border-color: var(--forest); }
+
+/* ─── Error state ────────────────────────────────────────────────────────────── */
+.sched-error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+.sched-error-icon { font-size: 2.5rem; }
+.sched-error-msg  { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin: 0; }
+.sched-error-retry {
+  padding: 0.4rem 1.2rem;
+  border-radius: 6px;
+  border: none;
+  background: var(--forest);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s;
+}
+.sched-error-retry:hover { opacity: 0.85; }
+
+/* ─── Next Break ticker widget ───────────────────────────────────────────────── */
+#nextBreakContent { width: 100%; }
+.nb-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0.35rem 0.5rem;
+  background: rgba(33,150,196,0.05);
+  border-left: 2px solid var(--forest);
+  border-radius: 4px;
+}
+.nb-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nb-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.nb-when {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+.nb-more {
+  margin-top: 0.3rem;
+  font-size: 0.6rem;
+  color: var(--muted);
+  text-align: center;
+  font-style: italic;
+}
+.nb-retry-btn {
+  display: block;
+  margin: 0.4rem auto 0;
+  background: rgba(33,150,196,0.1);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--forest);
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+}
+.nb-retry-btn:hover { background: rgba(33,150,196,0.2); }
+
+/* ─── Controls bar group helper ──────────────────────────────────────────────── */
+.sched-ctrl-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   UI/UX POLISH PASS — all additions live below this banner
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ─── V4: Radius tokens (define here; reference in new rules) ────────────────── */
+:root {
+  --radius-sm:   5px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-pill: 999px;
+}
+
+/* ─── A3: Global focus-visible rings (a11y) ─────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+input:focus-visible { outline-offset: 0; }
+
+/* ─── V3: Canonical button base — shared interaction feel ───────────────────── */
+.sched-nav-btn, .sched-today-btn, .sched-refresh-btn,
+.sched-density-btn, .sched-export-btn, .sched-team-btn,
+.sched-view-btn,  .hub-type-btn,    .bl-export-btn,
+.card-day-tab, .sched-error-retry, .nb-retry-btn,
+.card-copy-btn {
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+              transform 0.08s ease, box-shadow 0.15s ease;
+}
+.sched-nav-btn:hover, .sched-today-btn:hover, .sched-refresh-btn:hover,
+.sched-density-btn:hover, .sched-export-btn:hover,
+.sched-view-btn:hover, .bl-export-btn:hover,
+.card-day-tab:hover { box-shadow: 0 1px 3px rgba(30,80,120,0.08); }
+.sched-nav-btn:active, .sched-today-btn:active, .sched-refresh-btn:active,
+.sched-density-btn:active, .sched-export-btn:active,
+.sched-team-btn:active, .sched-view-btn:active,
+.hub-type-btn:active, .bl-export-btn:active,
+.card-day-tab:active { transform: translateY(1px); }
+button:disabled,
+button[disabled] { opacity: 0.55; cursor: not-allowed; transform: none !important; }
+
+/* ─── U3: Refresh button spinner ────────────────────────────────────────────── */
+.sched-refresh-btn .refresh-icon {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.sched-refresh-btn.is-refreshing .refresh-icon {
+  animation: refresh-spin 0.7s linear infinite;
+}
+@keyframes refresh-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ─── U4: Mini toast (copy success / generic transient feedback) ────────────── */
+.mini-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: rgba(30, 48, 64, 0.95);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 16px rgba(30, 80, 120, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 9999;
+  letter-spacing: 0.01em;
+}
+.mini-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.mini-toast.mini-toast-ok  { background: rgba(33, 80, 64, 0.95); }
+.mini-toast.mini-toast-err { background: rgba(169, 72, 66, 0.95); }
+
+/* ─── U5: Shift Types legend interactive affordance ─────────────────────────── */
+.sched-sidebar-item {
+  position: relative;
+  cursor: pointer;
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--radius-sm);
+  margin: -0.05rem -0.4rem;
+  transition: background 0.15s ease;
+}
+.sched-sidebar-item:hover {
+  background: rgba(33, 150, 196, 0.07);
+}
+.sched-sidebar-item.is-active {
+  background: rgba(33, 150, 196, 0.13);
+  outline: 1px solid rgba(33, 150, 196, 0.3);
+}
+.sched-filter-cue {
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  color: var(--forest);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+.sched-sidebar-item:hover .sched-filter-cue,
+.sched-sidebar-item.is-active .sched-filter-cue { opacity: 0.8; }
+.sched-sidebar-item.is-active .sched-filter-cue { opacity: 1; }
+
+/* ─── V1: De-emphasize the Shift Types reference panel ──────────────────────── */
+.sidebar-panel-ref {
+  background: transparent;
+  border-top: 1px dashed var(--line);
+  margin-top: 0.25rem;
+  padding-top: 0.6rem;
+}
+.panel-label-ref {
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.panel-label-hint {
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+  font-style: italic;
+  opacity: 0.75;
+}
+
+/* ─── V2 + P6: ON SHIFT row indicator (green stripe + dot) ──────────────────── */
+.bl-row-onshift {
+  position: relative;
+}
+.bl-row-onshift .bl-td-name {
+  position: relative;
+}
+.bl-row-onshift .bl-td-name::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 8%; bottom: 8%;
+  width: 3px;
+  background: #22c55e;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.bl-row-onshift .bl-td-name::after {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  margin-left: 0.45rem;
+  vertical-align: 0.05em;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: on-shift-pulse 2.2s ease-out infinite;
+}
+@keyframes on-shift-pulse {
+  0%   { box-shadow: 0 0 0 0   rgba(34, 197, 94, 0.55); }
+  70%  { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0   rgba(34, 197, 94, 0); }
+}
+/* Hide the now-redundant inline ON SHIFT badge inside the Shift cell — the stripe + dot replace it.
+   Keep it on cards and weekly matrix where it's still useful. */
+.bl-row .bl-td-shift .badge-on-shift { display: none; }
+
+/* ─── P1: Table row hover state ─────────────────────────────────────────────── */
+.bl-table tbody tr { transition: background 0.12s ease; }
+.bl-table tbody tr:hover {
+  background: rgba(33, 150, 196, 0.05);
+}
+.wk-matrix tbody tr { transition: background 0.12s ease; }
+.wk-matrix tbody tr:hover .wk-mcol-name {
+  background: rgba(33, 150, 196, 0.06);
+}
+.sched-matrix tbody tr { transition: background 0.12s ease; }
+.sched-matrix tbody tr:hover td.sched-agent-name {
+  background: rgba(33, 150, 196, 0.07);
+}
+
+/* ─── P2: Auto-refresh countdown as a subtle pill ───────────────────────────── */
+.auto-refresh-cd {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: rgba(33, 150, 196, 0.08);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 0.15rem 0.55rem;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── P3: Clock colon — subtle pulsing tick ────────────────────────────────── */
+.hub-clock-time {
+  position: relative;
+}
+.hub-clock-time::after {
+  /* Decorative tick dot to suggest "live" — alongside the existing seconds digits */
+  content: "•";
+  margin-left: 0.25rem;
+  color: rgba(34, 197, 94, 0.85);
+  font-size: 0.55em;
+  vertical-align: middle;
+  animation: clock-tick 1s steps(2, end) infinite;
+}
+@keyframes clock-tick {
+  0%, 49%   { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+
+/* ─── P4: Agent name hover underline (signals clickable popup) ──────────────── */
+.sched-name-clickable .sched-name-text {
+  transition: color 0.12s ease, text-decoration-color 0.12s ease;
+  text-decoration: underline transparent;
+  text-underline-offset: 2px;
+}
+.sched-name-clickable:hover .sched-name-text {
+  color: var(--forest);
+  text-decoration-color: rgba(33, 150, 196, 0.5);
+}
+
+/* ─── P5: Save status pulse on success ──────────────────────────────────────── */
+.schedule-save-status.is-ok {
+  animation: save-pulse 0.8s ease-out;
+}
+@keyframes save-pulse {
+  0%   { background: rgba(34, 197, 94, 0.35); transform: scale(1); }
+  40%  { background: rgba(34, 197, 94, 0.15); transform: scale(1.05); }
+  100% { background: rgba(34, 197, 94, 0); transform: scale(1); }
+}
+
+/* ─── U2: Day Off section preview chips when collapsed ──────────────────────── */
+.off-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1;
+}
+.off-preview-names {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60%;
+}
+.off-preview-more {
+  font-style: italic;
+  opacity: 0.8;
+  margin-left: 0.2rem;
+}
+
+/* ─── R2: Sticky first column on B&L weekly matrix at narrow widths ─────────── */
+@media (max-width: 1100px) {
+  .wk-matrix-wrap { overflow-x: auto; }
+  .wk-matrix .wk-mcol-name,
+  .wk-matrix .wk-mcol-name-hd {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface);
+    box-shadow: 2px 0 4px rgba(30,80,120,0.04);
+  }
+}
+
+/* ─── R1: Mobile-only "On Shift" chip in header (sidebar hidden ≤600px) ─────── */
+.hub-mobile-onshift {
+  display: none;  /* desktop: hidden; mobile media query toggles it */
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  margin-right: 0.7rem;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-pill);
+  padding: 0.2rem 0.6rem;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.hub-mobile-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34,197,94,0.6);
+}
+.hub-mobile-onshift-num { font-weight: 800; font-variant-numeric: tabular-nums; }
+.hub-mobile-onshift-label { opacity: 0.75; font-weight: 500; }
+@media (max-width: 600px) {
+  .hub-mobile-onshift { display: inline-flex; }
+}
+
+/* ─── R3: Bigger touch targets on mobile ────────────────────────────────────── */
+@media (max-width: 600px) {
+  .sched-nav-btn,
+  .sched-today-btn,
+  .sched-refresh-btn,
+  .sched-density-btn,
+  .sched-export-btn,
+  .sched-team-btn,
+  .sched-view-btn,
+  .hub-type-btn,
+  .bl-export-btn,
+  .card-copy-btn,
+  .card-day-tab {
+    min-height: 36px;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+  .card-copy-btn { min-width: 36px; }
+  .sched-nav-btn { min-width: 36px; }
+}
