@@ -653,8 +653,14 @@ function renderScheduleSection() {
 }
 
 // ─── Dispatcher ───────────────────────────────────────────────────────────────
+function hideBLDayHeader() {
+  const el = document.getElementById("blDayHeader");
+  if (el) { el.classList.add("hidden"); el.innerHTML = ""; }
+}
+
 function renderSchedule() {
   dismissUndoToast();   // clear any open undo toast — its td ref is about to become stale
+  hideBLDayHeader();    // hide day-tabs bar by default; B&L daily view will re-show it
   const data    = getActiveData();
   const emptyEl = document.getElementById("scheduleEmpty");
 
@@ -903,11 +909,15 @@ function renderBreakLunchDayView(data) {
   document.querySelectorAll(".sched-team-btn").forEach((b) =>
     b.classList.toggle("is-active", b.dataset.schedTeam === state.scheduleTeam));
 
+  // Day tabs live outside the scroll container so they never scroll away
+  const blDayHeader = document.getElementById("blDayHeader");
+  if (blDayHeader) {
+    blDayHeader.innerHTML = `<div class="card-day-tabs">${dayTabsHtml}</div>`;
+    blDayHeader.classList.remove("hidden");
+  }
+
   document.getElementById("schedContent").innerHTML = `
     <div class="card-view-wrapper">
-      <div class="card-day-header">
-        <div class="card-day-tabs">${dayTabsHtml}</div>
-      </div>
       ${summaryHtml}
       ${workingSection}
       ${offSection}
