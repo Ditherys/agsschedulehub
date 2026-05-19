@@ -133,6 +133,10 @@ export default async function handler(req, res) {
 
   } catch (error) {
     const message = error instanceof Error ? error.message : "Schedule API error.";
-    return res.status(500).json({ error: message });
+    return res.status(500).json({
+      error: message,
+      debug_spreadsheetId: process.env.SCHEDULE_SPREADSHEET_ID || "(not set)",
+      debug_sheetName: process.env.SCHEDULE_SHEET_NAME || "(defaulting to SCHEDULES)",
+    });
   }
 }
