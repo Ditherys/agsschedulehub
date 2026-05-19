@@ -1910,17 +1910,16 @@ function updateNextBreakWidget() {
 
 // ─── Auto-refresh countdown ────────────────────────────────────────────────────
 function startAutoRefresh() {
-  let secsLeft = 300;
+  const INTERVAL = 30;
+  let secsLeft = INTERVAL;
   function tick() {
     secsLeft--;
     const el = document.getElementById("autoRefreshCountdown");
     if (el) {
-      const m = Math.floor(secsLeft / 60);
-      const s = String(secsLeft % 60).padStart(2, "0");
-      el.textContent = `↻ ${m}:${s}`;
+      el.textContent = `↻ ${secsLeft}s`;
     }
     if (secsLeft <= 0) {
-      secsLeft = 300;
+      secsLeft = INTERVAL;
       // Always refresh both datasets so both tabs and all widgets stay fresh
       state.breaksLoaded   = false;
       state.breaksData     = null;
@@ -2079,8 +2078,8 @@ function initHub() {
   startClocks();
   startAutoRefresh();
   loadBreaksForWidget();
-  setInterval(updateOnShiftWidget,  60_000);
-  setInterval(updateOnBreakWidget,  60_000);
+  setInterval(updateOnShiftWidget,  30_000);
+  setInterval(updateOnBreakWidget,  30_000);
   setInterval(updateNextBreakWidget, 30_000);
 }
 
