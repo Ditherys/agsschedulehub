@@ -7,13 +7,38 @@
   --text:         #1e3040;
   --muted:        #5c7080;
   --forest:       #2196c4;
-  --mint:         #6dc8ea;
   --sage:         #d5edf7;
-  --gold:         #c5a55a;
   --danger:       #a94842;
   --shadow:       0 18px 34px rgba(30, 80, 120, 0.1);
   --radius:       8px;
   --ink:          #1e3040;   /* strong dark text — same hue as --text */
+
+  /* ── Type-scale tokens ── */
+  --text-xs:   0.65rem;   /* metadata, badges, dates */
+  --text-sm:   0.72rem;   /* table cells, controls, chips */
+  --text-base: 0.82rem;   /* primary body / tab labels */
+  --text-md:   0.95rem;   /* section titles */
+  --text-lg:   1.05rem;   /* app brand */
+  --text-xl:   2.4rem;    /* large counters */
+
+  /* ── Shift-type palette ── */
+  --shift-am-bg:      #bae6fd;
+  --shift-am-text:    #0c4a6e;
+  --shift-mid-bg:     #fde68a;
+  --shift-mid-text:   #78350f;
+  --shift-night-bg:   #c7d2fe;
+  --shift-night-text: #3730a3;
+  --shift-vl-bg:      #fed7aa;
+  --shift-vl-text:    #9a3412;
+  --shift-off-bg:     #f3f4f6;
+  --shift-off-text:   #9ca3af;
+
+  /* ── Live status ── */
+  --color-on-shift:   #22c55e;
+  --color-on-break:   #b45309;
+
+  /* ── Danger soft ── */
+  --danger-soft: rgba(169,72,66,0.12);
 }
 
 /* ─── Base reset ───────────────────────────────────────────────────────────── */
@@ -54,7 +79,7 @@ body {
 }
 
 .hub-brand {
-  font-size: 1.05rem;
+  font-size: var(--text-lg);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #fff;
@@ -75,7 +100,7 @@ body {
   cursor: pointer;
   background: transparent;
   color: rgba(255,255,255,0.7);
-  font-size: 0.82rem;
+  font-size: var(--text-base);
   font-weight: 700;
   font-family: inherit;
   transition: background 0.15s, color 0.15s;
@@ -115,14 +140,14 @@ body {
   gap: 1px;
 }
 .hub-clock-time {
-  font-size: 0.82rem;
+  font-size: var(--text-base);
   font-weight: 700;
   color: #fff;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .hub-clock-date {
-  font-size: 0.58rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   color: rgba(255,255,255,0.55);
   white-space: nowrap;
@@ -159,15 +184,15 @@ body {
 #onShiftPanel { margin-bottom: 0.65rem; text-align: center; }
 .ons-body { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; }
 .ons-total {
-  font-size: 2.4rem;
+  font-size: var(--text-xl);
   font-weight: 900;
   line-height: 1;
   color: var(--forest);
   letter-spacing: -0.02em;
 }
 .ons-label-agents {
-  font-size: 0.6rem;
-  font-weight: 600;
+  font-size: var(--text-xs);
+  font-weight: 700;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -181,16 +206,16 @@ body {
   margin-top: 0.45rem;
 }
 .ons-chip {
-  font-size: 0.6rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   padding: 0.18rem 0.5rem;
   border-radius: 999px;
   white-space: nowrap;
 }
-.ons-am    { background: #bae6fd; color: #0c4a6e; }
-.ons-mid   { background: #fde68a; color: #78350f; }
-.ons-night { background: #c7d2fe; color: #3730a3; }
-.ons-placeholder { font-size: 0.65rem; color: var(--muted); font-style: italic; }
+.ons-am    { background: var(--shift-am-bg);    color: var(--shift-am-text); }
+.ons-mid   { background: var(--shift-mid-bg);   color: var(--shift-mid-text); }
+.ons-night { background: var(--shift-night-bg); color: var(--shift-night-text); }
+.ons-placeholder { font-size: var(--text-xs); color: var(--muted); font-style: italic; }
 
 /* ─── On Break / Lunch Now widget ──────────────────────────────────────────── */
 .onb-body {
@@ -200,13 +225,13 @@ body {
   gap: 0.1rem;
 }
 .onb-total {
-  font-size: 2.4rem;
+  font-size: var(--text-xl);
   font-weight: 900;
   line-height: 1;
-  color: #b45309;  /* amber-700 — warm, distinct from the green On Shift count */
+  color: var(--color-on-break);  /* amber-700 — warm, distinct from the green On Shift count */
 }
-.onb-chip-break { background: #bae6fd; color: #0c4a6e; }
-.onb-chip-lunch { background: #fde68a; color: #78350f; }
+.onb-chip-break { background: var(--shift-am-bg);  color: var(--shift-am-text); }
+.onb-chip-lunch { background: var(--shift-mid-bg); color: var(--shift-mid-text); }
 
 /* Agent list */
 .onb-list {
@@ -243,16 +268,16 @@ body {
   flex-wrap: wrap;
 }
 .onb-badge {
-  font-size: 0.57rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 999px;
   white-space: nowrap;
 }
-.onb-break { background: #bae6fd; color: #0c4a6e; }
-.onb-lunch { background: #fde68a; color: #78350f; }
+.onb-break { background: var(--shift-am-bg);  color: var(--shift-am-text); }
+.onb-lunch { background: var(--shift-mid-bg); color: var(--shift-mid-text); }
 .onb-until {
-  font-size: 0.6rem;
+  font-size: var(--text-xs);
   color: var(--muted);
   white-space: nowrap;
 }
@@ -285,7 +310,7 @@ body {
 .panel-label {
   margin: 0 0 0.65rem;
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -334,7 +359,7 @@ body {
   gap: 0.55rem;
 }
 .sched-title {
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   font-weight: 700;
   color: #fff;
   margin: 0;
@@ -343,7 +368,7 @@ body {
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
   background: rgba(255,255,255,0.15);
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   color: #fff;
 }
@@ -353,7 +378,7 @@ body {
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--text);
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
@@ -375,8 +400,8 @@ body {
   border: none;
   background: transparent;
   color: rgba(255,255,255,0.7);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: 700;
   font-family: inherit;
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
@@ -413,7 +438,7 @@ body {
 }
 .sched-nav-btn:hover { background: var(--sage); }
 .sched-period-label {
-  font-size: 0.82rem;
+  font-size: var(--text-base);
   font-weight: 700;
   color: var(--text);
   min-width: 130px;
@@ -425,7 +450,7 @@ body {
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--text);
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
@@ -439,7 +464,7 @@ body {
   border-radius: 999px;
   background: rgba(34,197,94,0.12);
   color: #166534;
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 
@@ -448,7 +473,7 @@ body {
   padding: 0.25rem 0.65rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
   font-family: inherit;
   color: var(--text);
   background: var(--surface);
@@ -466,7 +491,7 @@ body {
   border: 1px solid rgba(33,150,196,0.25);
   background: transparent;
   color: var(--forest);
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
@@ -480,25 +505,25 @@ body {
   display: inline-block;
   padding: 0.18rem 0.65rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 .schedule-save-info { background: rgba(33,150,196,0.1);  color: var(--forest); }
 .schedule-save-ok   { background: rgba(33,150,196,0.15); color: #1a5272; }
-.schedule-save-err  { background: rgba(169,72,66,0.12);  color: var(--danger); }
+.schedule-save-err  { background: var(--danger-soft);  color: var(--danger); }
 
 /* ── Content area ── */
 .sched-content { overflow: auto; }
-.sched-loading { padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+.sched-loading { padding: 2rem; text-align: center; color: var(--muted); font-size: var(--text-base); }
 
 /* ── Shift type colors ── */
-.sched-am    { background: #bae6fd; color: #0c4a6e; font-weight: 600; }
-.sched-mid   { background: #fde68a; color: #78350f; font-weight: 600; }
-.sched-night { background: #c7d2fe; color: #3730a3; font-weight: 600; }
-.sched-vl    { background: #fed7aa; color: #9a3412; font-weight: 600; }
-.sched-off   { background: #f3f4f6; color: #9ca3af; font-weight: 400; font-style: italic; }
+.sched-am    { background: var(--shift-am-bg);    color: var(--shift-am-text);    font-weight: 700; }
+.sched-mid   { background: var(--shift-mid-bg);   color: var(--shift-mid-text);   font-weight: 700; }
+.sched-night { background: var(--shift-night-bg); color: var(--shift-night-text); font-weight: 700; }
+.sched-vl    { background: var(--shift-vl-bg);    color: var(--shift-vl-text);    font-weight: 700; }
+.sched-off   { background: var(--shift-off-bg);   color: var(--shift-off-text);   font-weight: 500; font-style: italic; }
 .sched-empty { background: transparent; }
-.sched-shift { background: #d8edf8; color: #1a4c6e; font-weight: 600; } /* fallback */
+.sched-shift { background: #d8edf8; color: #1a4c6e; font-weight: 700; } /* fallback */
 
 /* ── Matrix table (monthly) ── */
 .schedule-table-wrap {
@@ -508,7 +533,7 @@ body {
 .sched-matrix {
   border-collapse: separate;  /* fixes sticky-header transparency bug caused by shared borders */
   border-spacing: 0;          /* cells still touch — visually identical to collapse */
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   white-space: nowrap;
   table-layout: fixed; /* equal-width columns; content that overflows is clipped */
   /* no width: 100% — monthly table is exactly (agent-col + N×date-col) wide and scrolls */
@@ -531,7 +556,7 @@ body {
   width: 170px;
   border-right: 2px solid rgba(33,150,196,0.3);
   border-bottom: 1px solid rgba(33,150,196,0.1);
-  font-weight: 600;
+  font-weight: 700;
   overflow: hidden;
 }
 
@@ -539,7 +564,7 @@ body {
 .sched-matrix .sched-agent-col {
   z-index: 3;
   color: var(--muted);
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -576,7 +601,7 @@ body {
 /* Team label badges */
 .sched-team-label {
   display: inline-block;
-  font-size: 0.52rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -595,7 +620,7 @@ body {
 .sched-team-divider-cell {
   background: var(--surface-soft, #f1f5f9) !important;
   color: var(--forest, #2196c4);
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -628,13 +653,13 @@ body {
 .sched-matrix thead th.sched-date-num { border-bottom: none; }
 /* Fixed column width drives equal sizing in table-layout:fixed.
    Wide enough for "7:30PM-4:30AM" (longest expected value). */
-.sched-date-num { font-size: 0.72rem; width: 90px; }
+.sched-date-num { font-size: var(--text-sm); width: 90px; }
 
 /* Day-name row is the SECOND thead row — must sit below first */
 .sched-matrix thead th.sched-day-name {
   top: 2.4rem; /* safe fallback — JS sets exact px value after render (date row + chips) */
 }
-.sched-day-name { font-size: 0.6rem; color: var(--muted); font-weight: 500; }
+.sched-day-name { font-size: var(--text-xs); color: var(--muted); font-weight: 500; }
 
 /* Today column */
 .sched-today-col { background: rgba(55,48,163,0.07) !important; }
@@ -648,7 +673,7 @@ body {
   border-radius: 50%;
   background: var(--text);
   color: #fff;
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   font-weight: 800;
 }
 
@@ -678,11 +703,11 @@ body {
 }
 /* Global tbody tr:hover td has higher specificity than .sched-am/.sched-mid etc.
    Override per shift type to preserve colors on hover. */
-.sched-matrix tbody tr:hover td.sched-am    { background: #bae6fd; }
-.sched-matrix tbody tr:hover td.sched-mid   { background: #fde68a; }
-.sched-matrix tbody tr:hover td.sched-night { background: #c7d2fe; }
-.sched-matrix tbody tr:hover td.sched-vl    { background: #fed7aa; }
-.sched-matrix tbody tr:hover td.sched-off   { background: #f3f4f6; }
+.sched-matrix tbody tr:hover td.sched-am    { background: var(--shift-am-bg); }
+.sched-matrix tbody tr:hover td.sched-mid   { background: var(--shift-mid-bg); }
+.sched-matrix tbody tr:hover td.sched-night { background: var(--shift-night-bg); }
+.sched-matrix tbody tr:hover td.sched-vl    { background: var(--shift-vl-bg); }
+.sched-matrix tbody tr:hover td.sched-off   { background: var(--shift-off-bg); }
 
 /* ─── Focus cell: cross-highlight ───────────────────────────────────────────── */
 
@@ -729,9 +754,9 @@ body {
   padding: 0.2rem 0.2rem;
   border: none;
   background: transparent;
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-family: inherit;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text);
   text-align: center;
   outline: none;
@@ -740,12 +765,12 @@ body {
 /* ── Weekly view ── */
 .sched-weekly .sched-wk-head {
   padding: 0.4rem 0.5rem;
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
   line-height: 1.35;
   /* border-right already set by thead th rule above */
 }
-.sched-wk-date { font-size: 0.65rem; font-weight: 500; color: var(--muted); }
-.sched-wk-cell { min-height: 44px; font-size: 0.78rem; padding: 0.4rem 0.3rem; }
+.sched-wk-date { font-size: var(--text-xs); font-weight: 500; color: var(--muted); }
+.sched-wk-cell { min-height: 44px; font-size: var(--text-sm); padding: 0.4rem 0.3rem; }
 
 /* ── VL Calendar ── */
 .sched-vl-header {
@@ -753,7 +778,7 @@ body {
   justify-content: flex-end;
   padding: 0.6rem 1rem 0.3rem;
 }
-.sched-vl-count { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.sched-vl-count { font-size: var(--text-sm); font-weight: 700; color: var(--muted); }
 .sched-vl-cal {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -762,7 +787,7 @@ body {
 }
 .sched-cal-head {
   text-align: center;
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   color: var(--muted);
   text-transform: uppercase;
@@ -775,12 +800,12 @@ body {
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 0.3rem 0.4rem;
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
 }
 .sched-cal-blank { background: transparent; border-color: transparent; }
 .sched-cal-num {
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: var(--text);
   margin-bottom: 0.2rem;
@@ -793,14 +818,14 @@ body {
   border-radius: 50%;
   background: var(--text);
   color: #fff;
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   margin-bottom: 0.25rem;
 }
 .sched-cal-vl-name {
   display: block;
-  font-size: 0.62rem;
-  font-weight: 600;
-  color: #9a3412;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--shift-vl-text);
   line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -820,16 +845,16 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 0.55rem;
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   color: var(--text);
   font-weight: 500;
   line-height: 1.3;
 }
 .sched-sidebar-item > span:last-child { display: flex; flex-direction: column; }
 .sched-sidebar-item small {
-  font-size: 0.63rem;
+  font-size: var(--text-xs);
   color: var(--muted);
-  font-weight: 400;
+  font-weight: 500;
   margin-top: 1px;
 }
 .sched-sidebar-swatch {
@@ -840,11 +865,11 @@ body {
   margin-top: 2px;
   border: 1px solid rgba(0,0,0,0.1);
 }
-.sched-sidebar-swatch.sched-am    { background: #bae6fd; }
-.sched-sidebar-swatch.sched-mid   { background: #fde68a; }
-.sched-sidebar-swatch.sched-night { background: #c7d2fe; }
-.sched-sidebar-swatch.sched-vl    { background: #fed7aa; }
-.sched-sidebar-swatch.sched-off   { background: #f3f4f6; }
+.sched-sidebar-swatch.sched-am    { background: var(--shift-am-bg); }
+.sched-sidebar-swatch.sched-mid   { background: var(--shift-mid-bg); }
+.sched-sidebar-swatch.sched-night { background: var(--shift-night-bg); }
+.sched-sidebar-swatch.sched-vl    { background: var(--shift-vl-bg); }
+.sched-sidebar-swatch.sched-off   { background: var(--shift-off-bg); }
 
 /* ── Empty / error ── */
 .sched-empty-msg,
@@ -852,7 +877,7 @@ body {
   text-align: center;
   padding: 1.5rem 2rem;
   color: var(--muted);
-  font-size: 0.83rem;
+  font-size: var(--text-base);
   line-height: 1.6;
 }
 .schedule-empty a { color: var(--forest); }
@@ -896,7 +921,7 @@ body {
   background: transparent;
   color: var(--muted);
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: var(--text-base);
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
@@ -928,8 +953,8 @@ body {
   border: none;
   background: transparent;
   color: var(--muted);
-  font-size: 0.73rem;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: 700;
   font-family: inherit;
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
@@ -939,7 +964,7 @@ body {
 /* ── Summary line ── */
 .cards-summary {
   padding: 0.45rem 1rem;
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   color: var(--muted);
   background: var(--surface-soft);
   border-bottom: 1px solid var(--line);
@@ -952,10 +977,10 @@ body {
 .summary-chip { display: inline-flex; align-items: center; gap: 0.25rem; }
 .summary-working strong { color: #15803d; }
 .summary-off strong { color: var(--muted); }
-.summary-sep { color: rgba(0,0,0,0.2); font-size: 0.7rem; }
+.summary-sep { color: rgba(0,0,0,0.2); font-size: var(--text-xs); }
 .summary-pct {
   margin-left: auto;
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: var(--forest);
   background: rgba(33,150,196,0.1);
@@ -969,7 +994,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0.4rem 1rem;
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -988,7 +1013,7 @@ body {
 .bl-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82rem;
+  font-size: var(--text-base);
   min-width: 700px;
 }
 
@@ -1000,7 +1025,7 @@ body {
 .bl-table thead th {
   padding: 0.52rem 0.85rem;
   text-align: left;
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   color: var(--muted);
   text-transform: uppercase;
@@ -1043,7 +1068,7 @@ body {
 .bl-td-team { white-space: nowrap; }
 .bl-team-badge {
   display: inline-block;
-  font-size: 0.62rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.06em;
   padding: 2px 8px;
@@ -1067,14 +1092,14 @@ body {
   border-radius: 50%;
   flex-shrink: 0;
 }
-.bl-shift-dot-am    { background: #bae6fd; border: 2px solid #0369a1; }
-.bl-shift-dot-mid   { background: #fde68a; border: 2px solid #92400e; }
-.bl-shift-dot-night { background: #c7d2fe; border: 2px solid #3730a3; }
+.bl-shift-dot-am    { background: var(--shift-am-bg);    border: 2px solid #0369a1; }
+.bl-shift-dot-mid   { background: var(--shift-mid-bg);   border: 2px solid #92400e; }
+.bl-shift-dot-night { background: var(--shift-night-bg); border: 2px solid #3730a3; }
 
-.bl-shift-time { font-weight: 500; color: var(--muted); font-size: 0.79rem; }
-.bl-shift-am    { color: #0c4a6e !important; font-weight: 600 !important; }
-.bl-shift-mid   { color: #78350f !important; font-weight: 600 !important; }
-.bl-shift-night { color: #3730a3 !important; font-weight: 600 !important; }
+.bl-shift-time { font-weight: 500; color: var(--muted); font-size: var(--text-sm); }
+.bl-shift-am    { color: var(--shift-am-text)    !important; font-weight: 700 !important; }
+.bl-shift-mid   { color: var(--shift-mid-text)   !important; font-weight: 700 !important; }
+.bl-shift-night { color: var(--shift-night-text) !important; font-weight: 700 !important; }
 
 /* Break / Lunch cells */
 .bl-td-time {
@@ -1093,13 +1118,13 @@ body {
   flex-wrap: wrap;
 }
 .bl-time-val {
-  font-size: 0.79rem;
+  font-size: var(--text-sm);
   color: var(--text);
   white-space: nowrap;
 }
 .bl-time-dur {
-  font-size: 0.63rem;
-  font-weight: 600;
+  font-size: var(--text-xs);
+  font-weight: 700;
   color: var(--muted);
   background: var(--surface-soft);
   border: 1px solid var(--line);
@@ -1142,7 +1167,7 @@ body {
   align-items: center;
   gap: 0.4rem;
   padding: 0.28rem 0.75rem 0;
-  font-size: 0.76rem;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .card-shift-icon {
@@ -1163,7 +1188,7 @@ body {
   border-bottom: 1px solid var(--line);
 }
 .agent-card-name {
-  font-size: 0.82rem;
+  font-size: var(--text-base);
   font-weight: 700;
   color: var(--text);
   line-height: 1.25;
@@ -1172,7 +1197,7 @@ body {
 }
 .agent-card-team {
   flex-shrink: 0;
-  font-size: 0.63rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -1183,7 +1208,7 @@ body {
 /* Team badge colors (fallback when no logo) */
 .agent-team-badge {
   flex-shrink: 0;
-  font-size: 0.58rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -1206,7 +1231,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
 }
 .card-time-empty { color: var(--muted); font-style: italic; }
 
@@ -1236,14 +1261,14 @@ body {
   flex-shrink: 0;
   font-weight: 700;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 .card-time-value {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text);
-  font-size: 0.76rem;
+  font-size: var(--text-sm);
   white-space: nowrap;
 }
 
@@ -1262,11 +1287,11 @@ body {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
-  font-size: 0.73rem;
+  font-size: var(--text-sm);
 }
-.agent-off-name { font-weight: 600; color: var(--muted); }
+.agent-off-name { font-weight: 700; color: var(--muted); }
 .agent-off-badge {
-  font-size: 0.52rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -1286,7 +1311,7 @@ body {
   background: var(--surface);
 }
 .bl-weekly-title {
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   font-weight: 700;
   margin: 0;
   color: var(--text);
@@ -1309,7 +1334,7 @@ body {
   border: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   line-height: 1;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
@@ -1320,8 +1345,8 @@ body {
 
 /* ─── Duration badge ───────────────────────────────────────────────────────── */
 .card-time-dur {
-  font-size: 0.62rem;
-  font-weight: 600;
+  font-size: var(--text-xs);
+  font-weight: 700;
   color: var(--muted);
   background: var(--surface-soft);
   border: 1px solid var(--line);
@@ -1332,7 +1357,7 @@ body {
   white-space: nowrap;
 }
 .wk-time-dur {
-  font-size: 0.58rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   color: var(--muted);
   opacity: 0.8;
@@ -1340,8 +1365,8 @@ body {
 
 /* ─── Search highlight ─────────────────────────────────────────────────────── */
 mark.search-hl {
-  background: #fde68a;
-  color: #78350f;
+  background: var(--shift-mid-bg);
+  color: var(--shift-mid-text);
   border-radius: 2px;
   padding: 0 1px;
   font-weight: 700;
@@ -1376,24 +1401,24 @@ mark.search-hl {
   gap: 0.55rem;
 }
 .sched-empty-day-icon { font-size: 2rem; line-height: 1; }
-.sched-empty-day-msg  { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+.sched-empty-day-msg  { font-size: var(--text-base); font-weight: 500; color: var(--muted); }
 
 /* ─── Shift type colors — daily cards ─────────────────────────────────────── */
-.agent-card-shift.shift-am    .card-shift-time { color: #0c4a6e; font-weight: 600; }
-.agent-card-shift.shift-mid   .card-shift-time { color: #78350f; font-weight: 600; }
-.agent-card-shift.shift-night .card-shift-time { color: #3730a3; font-weight: 600; }
-.agent-card-shift.shift-am    .card-shift-icon { border-color: #0c4a6e; }
-.agent-card-shift.shift-mid   .card-shift-icon { border-color: #78350f; }
-.agent-card-shift.shift-night .card-shift-icon { border-color: #3730a3; }
+.agent-card-shift.shift-am    .card-shift-time { color: var(--shift-am-text);    font-weight: 700; }
+.agent-card-shift.shift-mid   .card-shift-time { color: var(--shift-mid-text);   font-weight: 700; }
+.agent-card-shift.shift-night .card-shift-time { color: var(--shift-night-text); font-weight: 700; }
+.agent-card-shift.shift-am    .card-shift-icon { border-color: var(--shift-am-text); }
+.agent-card-shift.shift-mid   .card-shift-icon { border-color: var(--shift-mid-text); }
+.agent-card-shift.shift-night .card-shift-icon { border-color: var(--shift-night-text); }
 
 /* ─── Shift type colors — weekly view ─────────────────────────────────────── */
-.wk-shift-am    { color: #0c4a6e !important; font-weight: 600; }
-.wk-shift-mid   { color: #78350f !important; font-weight: 600; }
-.wk-shift-night { color: #3730a3 !important; font-weight: 600; }
+.wk-shift-am    { color: var(--shift-am-text)    !important; font-weight: 700; }
+.wk-shift-mid   { color: var(--shift-mid-text)   !important; font-weight: 700; }
+.wk-shift-night { color: var(--shift-night-text) !important; font-weight: 700; }
 
 /* ─── Responsive ───────────────────────────────────────────────────────────── */
 /* ─── Density / Compact mode ────────────────────────────────────────────────── */
-.sched-matrix.sched-compact { font-size: 0.65rem; }
+.sched-matrix.sched-compact { font-size: var(--text-xs); }
 .sched-matrix.sched-compact .sched-cell {
   padding: 0.1rem 0.18rem;
 }
@@ -1419,7 +1444,7 @@ mark.search-hl {
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--text);
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
@@ -1440,16 +1465,16 @@ mark.search-hl {
 }
 .hc-chip {
   display: inline-block;
-  font-size: 0.52rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   padding: 0 3px;
   border-radius: 3px;
   line-height: 1.4;
   letter-spacing: 0;
 }
-.hc-am    { background: #bae6fd; color: #0c4a6e; }
-.hc-mid   { background: #fde68a; color: #78350f; }
-.hc-night { background: #c7d2fe; color: #3730a3; }
+.hc-am    { background: var(--shift-am-bg);    color: var(--shift-am-text); }
+.hc-mid   { background: var(--shift-mid-bg);   color: var(--shift-mid-text); }
+.hc-night { background: var(--shift-night-bg); color: var(--shift-night-text); }
 
 /* ─── Coverage gap highlight ────────────────────────────────────────────────── */
 .sched-matrix thead th.sched-gap-col {
@@ -1458,7 +1483,7 @@ mark.search-hl {
 }
 .sched-matrix thead th.sched-gap-col .sched-hc-chips::after {
   content: "—";
-  font-size: 0.52rem;
+  font-size: var(--text-xs);
   color: #9f1239;
   font-weight: 700;
 }
@@ -1480,9 +1505,9 @@ mark.search-hl {
 }
 .sched-filter-hint {
   margin: 0.45rem 0 0;
-  font-size: 0.6rem;
+  font-size: var(--text-xs);
   color: var(--forest);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
   min-height: 0;
 }
@@ -1530,7 +1555,7 @@ mark.search-hl {
   border-radius: 10px;
   box-shadow: 0 8px 28px rgba(30,80,120,0.18);
   overflow: hidden;
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
 }
 .aqv-header {
   display: flex;
@@ -1543,7 +1568,7 @@ mark.search-hl {
 .aqv-name {
   flex: 1;
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: var(--text-base);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1555,7 +1580,7 @@ mark.search-hl {
   background: transparent;
   border: none;
   color: rgba(255,255,255,0.7);
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
   cursor: pointer;
   padding: 2px 4px;
   border-radius: 4px;
@@ -1565,7 +1590,7 @@ mark.search-hl {
 .aqv-close:hover { background: rgba(255,255,255,0.15); color: #fff; }
 .aqv-week-label {
   padding: 0.3rem 0.65rem 0.2rem;
-  font-size: 0.62rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1587,15 +1612,15 @@ mark.search-hl {
 .aqv-day-label {
   width: 28px;
   flex-shrink: 0;
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   color: var(--muted);
   text-transform: uppercase;
 }
 .aqv-day-val {
   flex: 1;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: 700;
   padding: 1px 6px;
   border-radius: 4px;
   text-align: center;
@@ -1615,7 +1640,7 @@ mark.search-hl {
   padding: 0.55rem 0.9rem;
   border-radius: 10px;
   box-shadow: 0 6px 20px rgba(0,0,0,0.28);
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   z-index: 600;
   opacity: 0;
   transition: opacity 0.22s ease, transform 0.22s ease;
@@ -1634,7 +1659,7 @@ mark.search-hl {
   border: 1px solid rgba(255,255,255,0.4);
   background: transparent;
   color: #fff;
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
@@ -1645,7 +1670,7 @@ mark.search-hl {
   background: transparent;
   border: none;
   color: rgba(255,255,255,0.55);
-  font-size: 0.8rem;
+  font-size: var(--text-base);
   cursor: pointer;
   padding: 2px 4px;
   line-height: 1;
@@ -1670,7 +1695,7 @@ mark.search-hl {
 .wk-matrix {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   min-width: 820px;
 }
 
@@ -1682,7 +1707,7 @@ mark.search-hl {
 .wk-mcol-name-hd {
   padding: 0.45rem 0.85rem;
   text-align: left;
-  font-size: 0.67rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   color: var(--muted);
   text-transform: uppercase;
@@ -1697,7 +1722,7 @@ mark.search-hl {
 .wk-mcol-day {
   padding: 0.45rem 0.5rem;
   text-align: center;
-  font-size: 0.67rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   color: var(--muted);
   text-transform: uppercase;
@@ -1710,7 +1735,7 @@ mark.search-hl {
 .wk-today-pill {
   display: inline-block;
   margin-left: 4px;
-  font-size: 0.55rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   background: var(--forest);
   color: #fff;
@@ -1738,7 +1763,7 @@ mark.search-hl {
 .wk-mcol-name {
   padding: 0.55rem 0.85rem;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: var(--text-base);
   color: var(--ink);
   white-space: nowrap;
   position: sticky;
@@ -1767,19 +1792,19 @@ mark.search-hl {
 .wk-off-dash {
   color: var(--muted);
   opacity: 0.4;
-  font-size: 0.9rem;
+  font-size: var(--text-md);
 }
 
 /* Shift time inside cell */
 .wk-mcell-shift {
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   margin-bottom: 0.28rem;
   white-space: nowrap;
 }
-.wk-mshift-am    { color: #0c4a6e; }
-.wk-mshift-mid   { color: #78350f; }
-.wk-mshift-night { color: #3730a3; }
+.wk-mshift-am    { color: var(--shift-am-text); }
+.wk-mshift-mid   { color: var(--shift-mid-text); }
+.wk-mshift-night { color: var(--shift-night-text); }
 
 /* Break/lunch time rows inside cell */
 .wk-mcell-time {
@@ -1788,9 +1813,9 @@ mark.search-hl {
   gap: 0.3rem;
   line-height: 1.5;
 }
-.wk-mcell-time.is-now { color: #15803d; font-weight: 600; }
+.wk-mcell-time.is-now { color: #15803d; font-weight: 700; }
 .wk-mct-label {
-  font-size: 0.6rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   color: var(--muted);
   text-transform: uppercase;
@@ -1800,7 +1825,7 @@ mark.search-hl {
 }
 .wk-mcell-time.is-now .wk-mct-label { color: #15803d; }
 .wk-mct-val {
-  font-size: 0.69rem;
+  font-size: var(--text-xs);
   color: var(--text);
   white-space: nowrap;
 }
@@ -1813,13 +1838,13 @@ mark.search-hl {
   background: var(--surface-soft);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   position: sticky;
   top: 0;
   z-index: 8;
 }
 .wk-team-name {
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1827,7 +1852,7 @@ mark.search-hl {
 }
 .wk-team-stats {
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   flex-shrink: 0;
 }
 .wk-team-progress-wrap {
@@ -1881,7 +1906,7 @@ mark.search-hl {
 .badge-on-shift {
   display: inline-flex;
   align-items: center;
-  font-size: 0.52rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1907,11 +1932,11 @@ mark.search-hl {
 .badge-now {
   display: inline-flex;
   align-items: center;
-  font-size: 0.5rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  background: #22c55e;
+  background: var(--color-on-shift);
   color: #fff;
   border-radius: 999px;
   padding: 1px 5px;
@@ -1961,7 +1986,7 @@ mark.search-hl {
   .sched-controls { gap: 0.35rem; padding: 0.4rem 0.6rem; }
   .sched-search   { min-width: 130px; }
   .agent-cards-grid { grid-template-columns: 1fr; }
-  .hub-type-btn { padding: 0.28rem 0.6rem; font-size: 0.75rem; }
+  .hub-type-btn { padding: 0.28rem 0.6rem; font-size: var(--text-sm); }
 }
 
 /* ─── Day tab working-count badge ────────────────────────────────────────────── */
@@ -1970,7 +1995,7 @@ mark.search-hl {
   align-items: center;
   justify-content: center;
   margin-left: 5px;
-  font-size: 0.6rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   background: var(--forest);
   color: #fff;
@@ -1985,7 +2010,7 @@ mark.search-hl {
 
 /* ─── B&L daily export button ────────────────────────────────────────────────── */
 .bl-export-btn {
-  font-size: 0.67rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   padding: 0.18rem 0.6rem;
   border-radius: 5px;
@@ -2009,14 +2034,14 @@ mark.search-hl {
   text-align: center;
 }
 .sched-error-icon { font-size: 2.5rem; }
-.sched-error-msg  { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin: 0; }
+.sched-error-msg  { font-size: var(--text-base); color: var(--muted); line-height: 1.6; margin: 0; }
 .sched-error-retry {
   padding: 0.4rem 1.2rem;
   border-radius: 6px;
   border: none;
   background: var(--forest);
   color: #fff;
-  font-size: 0.82rem;
+  font-size: var(--text-base);
   font-weight: 700;
   cursor: pointer;
   font-family: inherit;
@@ -2026,40 +2051,57 @@ mark.search-hl {
 
 /* ─── Next Break ticker widget ───────────────────────────────────────────────── */
 #nextBreakContent { width: 100%; }
-.nb-item {
+/* ── Next Break scrollable list ── */
+.nb-list {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 0.35rem 0.5rem;
-  background: rgba(33,150,196,0.05);
-  border-left: 2px solid var(--forest);
-  border-radius: 4px;
+  gap: 2px;
+  max-height: 220px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  margin-top: 0.15rem;
 }
-.nb-name {
-  font-size: 0.75rem;
-  font-weight: 700;
+.nb-list::-webkit-scrollbar { width: 3px; }
+.nb-list::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
+
+.nb-bucket-label {
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0.3rem 0.2rem 0.1rem;
+  margin-top: 0.2rem;
+}
+.nb-bucket-urgent { color: #b45309; }
+.nb-bucket-soon   { color: var(--forest); }
+.nb-bucket-later  { color: var(--muted); }
+
+.nb-row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.35rem;
+  border-radius: 4px;
+  background: rgba(33,150,196,0.04);
+  min-width: 0;
+}
+.nb-row:hover { background: rgba(33,150,196,0.1); }
+.nb-row-name {
+  flex: 1;
+  font-size: var(--text-xs);
+  font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
-.nb-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  flex-wrap: wrap;
-}
-.nb-when {
-  font-size: 0.65rem;
+.nb-row-time {
+  font-size: var(--text-xs);
   font-weight: 700;
   color: var(--forest);
-}
-.nb-more {
-  margin-top: 0.3rem;
-  font-size: 0.6rem;
-  color: var(--muted);
-  text-align: center;
-  font-style: italic;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .nb-retry-btn {
   display: block;
@@ -2068,7 +2110,7 @@ mark.search-hl {
   border: 1px solid var(--line);
   border-radius: 5px;
   color: var(--forest);
-  font-size: 0.67rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   padding: 0.2rem 0.6rem;
   cursor: pointer;
@@ -2152,8 +2194,8 @@ button[disabled] { opacity: 0.55; cursor: not-allowed; transform: none !importan
   transform: translateX(-50%) translateY(8px);
   background: rgba(30, 48, 64, 0.95);
   color: #fff;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: 700;
   padding: 0.5rem 0.9rem;
   border-radius: var(--radius-md);
   box-shadow: 0 6px 16px rgba(30, 80, 120, 0.25);
@@ -2191,7 +2233,7 @@ button[disabled] { opacity: 0.55; cursor: not-allowed; transform: none !importan
   right: 0.55rem;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 0.85rem;
+  font-size: var(--text-base);
   color: var(--forest);
   opacity: 0;
   transition: opacity 0.15s ease;
@@ -2209,7 +2251,7 @@ button[disabled] { opacity: 0.55; cursor: not-allowed; transform: none !importan
   padding-top: 0.6rem;
 }
 .panel-label-ref {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted);
   display: flex;
   align-items: center;
@@ -2217,7 +2259,7 @@ button[disabled] { opacity: 0.55; cursor: not-allowed; transform: none !importan
   gap: 0.5rem;
 }
 .panel-label-hint {
-  font-size: 0.58rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   color: var(--muted);
   text-transform: none;
@@ -2238,7 +2280,7 @@ button[disabled] { opacity: 0.55; cursor: not-allowed; transform: none !importan
   position: absolute;
   left: 0; top: 8%; bottom: 8%;
   width: 3px;
-  background: #22c55e;
+  background: var(--color-on-shift);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 .bl-row-onshift .bl-td-name::after {
@@ -2246,7 +2288,7 @@ button[disabled] { opacity: 0.55; cursor: not-allowed; transform: none !importan
   display: inline-block;
   width: 7px; height: 7px;
   border-radius: 50%;
-  background: #22c55e;
+  background: var(--color-on-shift);
   margin-left: 0.45rem;
   vertical-align: 0.05em;
   box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
@@ -2277,8 +2319,8 @@ button[disabled] { opacity: 0.55; cursor: not-allowed; transform: none !importan
 
 /* ─── P2: Auto-refresh countdown as a subtle pill ───────────────────────────── */
 .auto-refresh-cd {
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-size: var(--text-xs);
+  font-weight: 700;
   color: var(--muted);
   background: rgba(33, 150, 196, 0.08);
   border: 1px solid var(--line);
@@ -2337,7 +2379,7 @@ button[disabled] { opacity: 0.55; cursor: not-allowed; transform: none !importan
   flex: 1;
 }
 .off-preview-names {
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   color: var(--muted);
   text-transform: none;
@@ -2378,14 +2420,14 @@ button[disabled] { opacity: 0.55; cursor: not-allowed; transform: none !importan
   border-radius: var(--radius-pill);
   padding: 0.2rem 0.6rem;
   color: #fff;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 .hub-mobile-dot {
   width: 7px; height: 7px;
   border-radius: 50%;
-  background: #22c55e;
+  background: var(--color-on-shift);
   box-shadow: 0 0 6px rgba(34,197,94,0.6);
 }
 .hub-mobile-onshift-num { font-weight: 800; font-variant-numeric: tabular-nums; }

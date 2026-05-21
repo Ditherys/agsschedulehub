@@ -47,7 +47,7 @@ const state = {
   cardDayIdx:          -1,
   dayOffCollapsed:     true,
   scheduleShiftFilter: "",            // "" | "am" | "mid" | "night" | "vl" | "off"
-  scheduleDensity:     "comfortable", // "comfortable" | "compact"
+  scheduleDensity:     localStorage.getItem("scheduleDensity") || "comfortable", // "comfortable" | "compact"
   hasScrolledToToday:  false,
   vlData:              null,          // {entries: [{date, name}]}
   vlLoaded:            false,
@@ -707,7 +707,7 @@ function renderSchedule() {
     const contentEl = document.getElementById("schedContent");
     if (!data || !data.agents || !data.agents.length) {
       if (emptyEl) {
-        const reason  = data?.error || (data ? "No data in the sheet." : "API call failed — check the terminal.");
+        const reason  = data?.error || (data ? "No data in the sheet." : "Could not load break schedule. Please refresh the page.");
         const apiUrl  = getActiveApiUrl();
         emptyEl.innerHTML = `${escapeHtml(reason)}<br><small>Open <a href="${apiUrl}" target="_blank">${apiUrl}</a> to see the raw response.</small>`;
         emptyEl.classList.remove("hidden");
@@ -748,7 +748,7 @@ function renderSchedule() {
 
   if (!data || !data.agents || !data.agents.length) {
     if (emptyEl) {
-      const reason = data?.error || (data ? "No schedule data in the sheet." : "API call failed.");
+      const reason = data?.error || (data ? "No schedule data in the sheet." : "Schedule data is currently unavailable.");
       emptyEl.innerHTML = `${escapeHtml(reason)}<br><small>Open <a href="${SCHEDULE_API}" target="_blank">${SCHEDULE_API}</a> in a new tab.</small>`;
       emptyEl.classList.remove("hidden");
     }
@@ -1893,29 +1893,52 @@ function updateNextBreakWidget() {
         if (ap === "AM" && hr === 12) hr = 0;
         let diff = (hr * 60 + mn) - nowMins;
         if (diff <= 0) diff += 24 * 60;
-        if (diff > 8 * 60) return; // skip if more than 8 hrs away
-        if (isInTimeRange(v)) return; // already active — handled by On Break widget
+        if (diff > 8 * 60) return;
+        if (isInTimeRange(v)) return; // already on break — shown in On Break widget
         upcoming.push({ name: group.name, label: LABELS[i] || `Break ${i+1}`, isLunch: i === 1, diff });
       });
     }
   }
   upcoming.sort((a, b) => a.diff - b.diff);
+
   if (!upcoming.length) {
     el.innerHTML = '<span class="ons-placeholder">No upcoming breaks</span>';
     return;
   }
-  const next = upcoming[0];
-  const mins = Math.round(next.diff);
-  const when = mins < 60 ? `in ${mins} min` : `in ${Math.floor(mins/60)}h ${mins % 60}m`;
-  el.innerHTML = `
-    <div class="nb-item">
-      <span class="nb-name">${escapeHtml(next.name)}</span>
-      <div class="nb-meta">
-        <span class="onb-badge ${next.isLunch ? "onb-lunch" : "onb-break"}">${escapeHtml(next.label)}</span>
-        <span class="nb-when">${when}</span>
-      </div>
-    </div>
-    ${upcoming.length > 1 ? `<div class="nb-more">+${upcoming.length - 1} more upcoming</div>` : ""}`;
+
+  // Group into time buckets
+  const BUCKETS = [
+    { max:  5, label: "In < 5 min",  cls: "nb-bucket-urgent" },
+    { max: 15, label: "In 5–15 min", cls: "nb-bucket-soon"   },
+    { max: 30, label: "In 15–30 min",cls: "nb-bucket-soon"   },
+    { max: 60, label: "In 30–60 min",cls: "nb-bucket-later"  },
+    { max: 120,label: "In 1–2 hrs",  cls: "nb-bucket-later"  },
+    { max: 480,label: "In 2–8 hrs",  cls: "nb-bucket-later"  },
+  ];
+
+  function timeFmt(mins) {
+    const m = Math.round(mins);
+    return m < 60 ? `${m}m` : `${Math.floor(m/60)}h ${m % 60}m`;
+  }
+
+  let html = `<div class="nb-list">`;
+  let lastBucket = -1;
+  for (const item of upcoming) {
+    const bucketIdx = BUCKETS.findIndex(b => item.diff <= b.max);
+    const bucket    = BUCKETS[bucketIdx] ?? BUCKETS[BUCKETS.length - 1];
+    if (bucketIdx !== lastBucket) {
+      lastBucket = bucketIdx;
+      html += `<div class="nb-bucket-label ${bucket.cls}">${bucket.label}</div>`;
+    }
+    html += `
+      <div class="nb-row">
+        <span class="onb-badge ${item.isLunch ? "onb-lunch" : "onb-break"}">${escapeHtml(item.label)}</span>
+        <span class="nb-row-name">${escapeHtml(item.name)}</span>
+        <span class="nb-row-time">${timeFmt(item.diff)}</span>
+      </div>`;
+  }
+  html += `</div>`;
+  el.innerHTML = html;
 }
 
 // ─── Auto-refresh countdown ────────────────────────────────────────────────────
@@ -2021,10 +2044,14 @@ function initHub() {
   });
 
   // ── Density toggle ──────────────────────────────────────────────────────────
-  document.getElementById("schedDensityBtn")?.addEventListener("click", () => {
+  const _densityBtn = document.getElementById("schedDensityBtn");
+  // Sync initial button label with the persisted density state
+  if (_densityBtn) _densityBtn.textContent = state.scheduleDensity === "compact" ? "⊞ Comfortable view" : "⊞ Compact view";
+  _densityBtn?.addEventListener("click", () => {
     state.scheduleDensity = state.scheduleDensity === "comfortable" ? "compact" : "comfortable";
+    localStorage.setItem("scheduleDensity", state.scheduleDensity);
     const btn = document.getElementById("schedDensityBtn");
-    if (btn) btn.textContent = state.scheduleDensity === "compact" ? "⊞ Comfortable" : "⊞ Compact";
+    if (btn) btn.textContent = state.scheduleDensity === "compact" ? "⊞ Comfortable view" : "⊞ Compact view";
     renderSchedule();
   });
 
