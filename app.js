@@ -1932,9 +1932,11 @@ function updateNextBreakWidget() {
     }
     html += `
       <div class="nb-row">
-        <span class="onb-badge ${item.isLunch ? "onb-lunch" : "onb-break"}">${escapeHtml(item.label)}</span>
         <span class="nb-row-name">${escapeHtml(item.name)}</span>
-        <span class="nb-row-time">${timeFmt(item.diff)}</span>
+        <div class="nb-row-meta">
+          <span class="onb-badge ${item.isLunch ? "onb-lunch" : "onb-break"}">${escapeHtml(item.label)}</span>
+          <span class="nb-row-time">${timeFmt(item.diff)}</span>
+        </div>
       </div>`;
   }
   html += `</div>`;

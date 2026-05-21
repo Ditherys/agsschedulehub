@@ -2078,30 +2078,33 @@ mark.search-hl {
 
 .nb-row {
   display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.22rem 0.35rem;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.28rem 0.4rem;
   border-radius: 4px;
   background: rgba(33,150,196,0.04);
   min-width: 0;
 }
 .nb-row:hover { background: rgba(33,150,196,0.1); }
 .nb-row-name {
-  flex: 1;
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  min-width: 0;
+}
+.nb-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 .nb-row-time {
   font-size: var(--text-xs);
   font-weight: 700;
   color: var(--forest);
   white-space: nowrap;
-  flex-shrink: 0;
+  margin-left: auto;
 }
 .nb-retry-btn {
   display: block;
