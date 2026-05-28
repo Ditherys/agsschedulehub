@@ -60,10 +60,13 @@ export default async function handler(req, res) {
         }
         console.log(`[Schedule] "${team}" header at row index ${sectionIdx} (sheet row ${sectionIdx + 1})`);
 
-        // Use date columns from the first section found
-        if (!dates.length) {
-          dates    = (allRows[sectionIdx] || []).slice(2).map((d) => String(d || "").trim()).filter(Boolean);
-          dayNames = (allRows[sectionIdx + 1] || []).slice(2).map((d) => String(d || "").trim());
+        // Collect dates from every section header — use whichever has the most
+        // columns so a partially-filled section never hides future months.
+        const sectionDates    = (allRows[sectionIdx] || []).slice(2).map((d) => String(d || "").trim());
+        const sectionDayNames = (allRows[sectionIdx + 1] || []).slice(2).map((d) => String(d || "").trim());
+        if (sectionDates.filter(Boolean).length > dates.filter(Boolean).length) {
+          dates    = sectionDates;
+          dayNames = sectionDayNames;
         }
 
         // Agent rows: skip rows with no name or no row-number (sub-headers /
@@ -81,6 +84,8 @@ export default async function handler(req, res) {
             team,
             sheetRow: i + 1,
             values: row.slice(2).map((v) => String(v ?? "")),
+            // Note: values may be shorter than dates if this team's columns don't
+            // extend as far — the frontend treats missing indices as empty strings.
           });
         }
       }
