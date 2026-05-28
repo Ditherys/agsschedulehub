@@ -1349,9 +1349,19 @@ function renderScheduleVLCal(agents, data, labelEl) {
     return null; // unknown — not in schedule data
   }
 
-  // Determine the calendar year
+  // Determine the calendar year from the VL entries for this month.
+  // Fallback: use current year for future months, current year for past months.
   const thisYear = today.getFullYear();
-  const calYear  = month > today.getMonth() + 1 ? thisYear - 1 : thisYear;
+  let calYear = thisYear;
+  for (const { date } of entries) {
+    const p = new Date(date);
+    if (!isNaN(p.getTime()) && p.getMonth() === month) {
+      calYear = p.getFullYear();
+      break;
+    }
+  }
+  // If no VL entries found for this month, guess: future months → thisYear, past → thisYear
+  // (handles empty months gracefully — calendar grid still renders correctly)
 
   const vlMap = {};
   let vlTotal = 0;
